@@ -21,6 +21,9 @@ import {
   TApplicationUpdateDocRowResponse,
   TCommonHistoryItem,
   TApplicationGetCurrentDocInput,
+  TApplicationDocReportResponse,
+  TApplicationGetDocReportInput,
+  TApplicationDocReportRowItem,
 } from '@repo/schemas';
 import { marking_sample, pgPrisma, Prisma } from '@repo/db-postgres';
 import { TRPCError } from '@trpc/server';
@@ -228,7 +231,7 @@ export class ApplicationDocService implements IApplicationDocService {
         rows: [],
       };
     }
-
+    const stateIds = (states ?? []).map(Number);
     const recordIds = recordsData.map((r) => r.id);
 
     const hasTypeFilter = states && states.length > 0;
@@ -236,7 +239,7 @@ export class ApplicationDocService implements IApplicationDocService {
     const [allHistoriesGrouped, allFactsMap] = await Promise.all([
       this.historyCommonService.getHistoriesForRecords(
         recordsData.map((r) => ({ id: r.id, water_base_id: r.water_base_id })),
-        (states ?? []).map((s) => Number(s)),
+        [],
       ),
       this.recordCounterService.getTaskSumsForRecordIds(recordIds),
     ]);
@@ -246,13 +249,14 @@ export class ApplicationDocService implements IApplicationDocService {
 
     for (const item of recordsData) {
       const histories = allHistoriesGrouped[item.id] ?? [];
-
-      if (hasTypeFilter && histories.length === 0) {
-        continue;
-      }
-
       const historiesCount = histories.length;
-      const lastHistory = historiesCount > 0 ? histories[histories.length - 1] : null;
+      const lastHistory = historiesCount > 0 ? histories[historiesCount - 1] : null;
+
+      if (hasTypeFilter) {
+        if (!lastHistory || !stateIds.includes(lastHistory.history_types.id)) {
+          continue;
+        }
+      }
 
       const state = lastHistory ? lastHistory.history_types.description : '-';
       const stateValue = lastHistory ? lastHistory.history_types.value : null;
@@ -308,6 +312,85 @@ export class ApplicationDocService implements IApplicationDocService {
     };
     return { header, rows };
   }
+
+  async getDocReport(input: TApplicationGetDocReportInput): Promise<TApplicationDocReportResponse> {
+    const { plants, docDate, ...rest } = input;
+    const parsedId = Number(plants?.[0]);
+    const plantId = !Number.isNaN(parsedId) && parsedId > 0 ? parsedId : null;
+    if (!plantId) {
+      throw new TRPCError({
+        code: 'BAD_REQUEST',
+        message: 'Площадка не выбрана',
+      });
+    }
+
+    const doc = await this.docCommonService.getDocByDateAndPlantId({
+      date: docDate,
+      plantId,
+    });
+
+    if (!doc) {
+      return { rows: [] };
+    }
+
+    const { rows } = await this.getDetails({
+      docId: doc.id,
+      ...rest,
+    });
+    const reportRows: TApplicationDocReportRowItem[] = rows.map((row) => {
+      let lastBaseCheckTime: Date | null = null;
+      let lastPlugPassTime: Date | null = null;
+      let lastProductCheckTime: Date | null = null;
+      let lastProductPassTime: Date | null = null;
+      let firstProductInProgressTime: Date | null = null;
+      let lastProductFinishedTime: Date | null = null;
+
+      for (const h of row.histories) {
+        if (!h.value || !h.createdAt) continue;
+        if (h.value === 'base_check') {
+          if (!lastBaseCheckTime || h.createdAt > lastBaseCheckTime) {
+            lastBaseCheckTime = h.createdAt;
+          }
+        }
+        if (h.value === 'plug_pass') {
+          if (!lastPlugPassTime || h.createdAt > lastPlugPassTime) {
+            lastPlugPassTime = h.createdAt;
+          }
+        }
+        if (h.value === 'product_check') {
+          if (!lastProductCheckTime || h.createdAt > lastProductCheckTime) {
+            lastProductCheckTime = h.createdAt;
+          }
+        }
+        if (h.value === 'product_pass') {
+          if (!lastProductPassTime || h.createdAt > lastProductPassTime) {
+            lastProductPassTime = h.createdAt;
+          }
+        }
+        if (h.value === 'product_in_progress') {
+          if (!firstProductInProgressTime || h.createdAt < firstProductInProgressTime) {
+            firstProductInProgressTime = h.createdAt;
+          }
+        }
+        if (h.value === 'product_finished') {
+          if (!lastProductFinishedTime || h.createdAt > lastProductFinishedTime) {
+            lastProductFinishedTime = h.createdAt;
+          }
+        }
+      }
+      return {
+        ...row,
+        lastBaseCheckTime,
+        lastPlugPassTime,
+        lastProductCheckTime,
+        lastProductPassTime,
+        firstProductInProgressTime,
+        lastProductFinishedTime,
+      };
+    });
+    return { rows: reportRows };
+  }
+
   async getStats(input: TApplicationGetDocStatsInput): Promise<TApplicationDocStatsResponse> {
     const startOfDay = new Date(input.startDate);
     startOfDay.setHours(0, 0, 0, 0);

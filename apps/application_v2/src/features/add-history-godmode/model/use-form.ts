@@ -1,5 +1,9 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { TApplicationDocDetailRowItem, TCreateHistoryInput } from '@repo/schemas';
+import {
+  TApplicationBoilItem,
+  TApplicationDocDetailRowItem,
+  TCreateHistoryInput,
+} from '@repo/schemas';
 import { useForm, useWatch } from 'react-hook-form';
 import { addHistoryFormSchema, AddHistoryFormValues } from '../lib';
 import { useDirectAddHistory } from './use-direct-add-history';
@@ -8,18 +12,50 @@ import { trpc } from '@/shared/api';
 import React from 'react';
 import { ISelectorWithIconListItem } from '@/shared/ui';
 
-interface UseAddHistoryFormProps {
-  row?: TApplicationDocDetailRowItem;
-  onSuccess: () => void;
-}
-export const useAddHistoryForm = ({ row, onSuccess }: UseAddHistoryFormProps) => {
+type UseAddHistoryFormProps =
+  | {
+      mode: 'product';
+      row?: TApplicationDocDetailRowItem;
+      onSuccess: () => void;
+    }
+  | {
+      mode: 'boil';
+      row?: TApplicationBoilItem;
+      onSuccess: () => void;
+    };
+
+const EMPTY_STATES: never[] = [];
+
+export const useAddHistoryForm = (props: UseAddHistoryFormProps) => {
+  const { mode, onSuccess } = props;
   const { user } = useAuth();
-  const { data: statesData = [], isLoading: isStatesLoading } =
-    trpc.application.main.historyType.getAllHistoryTypeList.useQuery(undefined, {
+
+  const allHistoryTypesQuery = trpc.application.main.historyType.getAllHistoryTypeList.useQuery(
+    undefined,
+    {
       staleTime: 5 * 60 * 1000,
-    });
+      enabled: mode === 'product',
+    },
+  );
+
+  const boilHistoryTypesQuery = trpc.application.main.historyType.getBoilHistoryTypeList.useQuery(
+    undefined,
+    {
+      staleTime: 5 * 60 * 1000,
+      enabled: mode === 'boil',
+    },
+  );
+
+  const statesData =
+    mode === 'boil'
+      ? (boilHistoryTypesQuery.data ?? EMPTY_STATES)
+      : (allHistoryTypesQuery.data ?? EMPTY_STATES);
+  const isStatesLoading =
+    mode === 'boil' ? boilHistoryTypesQuery.isLoading : allHistoryTypesQuery.isLoading;
+
   const { directAddHistoryAsync: createHistoryAsync, isPending: createPending } =
     useDirectAddHistory();
+
   const form = useForm<AddHistoryFormValues>({
     resolver: zodResolver(addHistoryFormSchema),
     defaultValues: {
@@ -27,6 +63,7 @@ export const useAddHistoryForm = ({ row, onSuccess }: UseAddHistoryFormProps) =>
       note: undefined,
     },
   });
+
   const {
     control,
     reset,
@@ -39,12 +76,9 @@ export const useAddHistoryForm = ({ row, onSuccess }: UseAddHistoryFormProps) =>
   const resetDisable = !isDirty || isPendingAction;
 
   async function onSubmit(data: AddHistoryFormValues) {
-    if (!row) return;
-    const dto: TCreateHistoryInput = {
-      record_id: row.id,
-      boil_value: row.boil,
-      base_code: null,
-      code: null,
+    if (!props.row) return;
+
+    const baseDto = {
       historyType: data.state,
       userId: user?.id ?? null,
       employeeId: null,
@@ -52,22 +86,42 @@ export const useAddHistoryForm = ({ row, onSuccess }: UseAddHistoryFormProps) =>
       plant_id: null,
       history_note: data.note ?? null,
     };
+
+    const dto: TCreateHistoryInput =
+      props.mode === 'boil'
+        ? {
+            ...baseDto,
+            record_id: null,
+            boil_value: props.row.boilValue,
+            base_code: props.row.baseCode ?? null,
+            code: null,
+          }
+        : {
+            ...baseDto,
+            record_id: props.row.id,
+            boil_value: props.row.boil,
+            base_code: null,
+            code: null,
+          };
+
     try {
       await createHistoryAsync(dto);
       reset(data);
+      onSuccess();
     } catch (error) {
       console.error('Ошибка сохранения:', error);
-    } finally {
-      onSuccess();
     }
   }
 
   const stateListItems = React.useMemo(() => {
-    const isHasBase = row?.waterBaseId;
-
     const baseItems: ISelectorWithIconListItem[] = [{ value: 'All', description: 'Не выбрано' }];
+
     if (Array.isArray(statesData)) {
-      const parsedStatesData = isHasBase ? statesData : statesData.filter((x) => !x.for_boil);
+      const parsedStatesData =
+        props.mode === 'product' && !props.row?.waterBaseId
+          ? statesData.filter((x) => !x.for_boil)
+          : statesData;
+
       baseItems.push(
         ...parsedStatesData.map((state) => ({
           value: state.value,
@@ -75,8 +129,9 @@ export const useAddHistoryForm = ({ row, onSuccess }: UseAddHistoryFormProps) =>
         })),
       );
     }
+
     return baseItems;
-  }, [statesData, row?.waterBaseId]);
+  }, [statesData, props.mode, props.row]);
 
   return {
     form,

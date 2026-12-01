@@ -1,6 +1,5 @@
 import { throttle } from 'nuqs';
 import { ComponentProps } from 'react';
-
 import { useWeightingList } from '../model/use-weighting-list';
 import { useWeightingListSearchParams } from '@/entities/weighting';
 import { WeightingListFilter } from '@/features/filter-weighting-list';
@@ -11,7 +10,7 @@ import { DownloadWeightingReportButton } from '@/features/download-wght-report';
 const formatDateToString = (date: Date) => format(date, 'yyyy-MM-dd');
 
 export default function WeightSectionWeightingFilter() {
-  const { setUiParams, isHasExcluded } = useWeightingList();
+  const { clearSelected, isHasExcluded } = useWeightingList();
   const { params, setParams, plantData } = useWeightingListSearchParams();
 
   type TFilterProps = ComponentProps<typeof WeightingListFilter>;
@@ -21,14 +20,16 @@ export default function WeightSectionWeightingFilter() {
   const onFilterChangeThrottle = (newFilters: TThrottleArgs) => {
     setParams(
       { ...newFilters },
-      { shallow: false, throttleMs: 500, limitUrlUpdates: throttle(500) },
+      { shallow: true, throttleMs: 500, limitUrlUpdates: throttle(500) },
     );
-    setUiParams({ selectedProductId: null, selectedBatchId: null }, { shallow: true });
+    // setUiParams({ selectedProductId: null, selectedBatchId: null }, { shallow: true });
+    clearSelected();
   };
 
   const onFilterChange = (newFilters: TChangeArgs) => {
-    setParams({ ...newFilters }, { shallow: false });
-    setUiParams({ selectedProductId: null, selectedBatchId: null }, { shallow: true });
+    setParams({ ...newFilters }, { shallow: true });
+    // setUiParams({ selectedProductId: null, selectedBatchId: null }, { shallow: true });
+    clearSelected();
   };
 
   const onDateChange = (val: Date | undefined) => {
@@ -59,17 +60,20 @@ export default function WeightSectionWeightingFilter() {
   };
 
   const tomorrowStr = formatDateToString(getTomorrow());
-  const isNotTomorrow = formatDateToString(params.batchDate) !== tomorrowStr;
+  const isNotTomorrow = params.batchDate
+    ? formatDateToString(params.batchDate) !== tomorrowStr
+    : false;
 
   const handleResetAll = () => {
     resetParams();
-    setUiParams(
-      {
-        selectedBatchId: null,
-        selectedProductId: null,
-      },
-      { shallow: true },
-    );
+    // setUiParams(
+    //   {
+    //     selectedBatchId: null,
+    //     selectedProductId: null,
+    //   },
+    //   { shallow: true },
+    // );
+    clearSelected();
   };
 
   const isDirty =

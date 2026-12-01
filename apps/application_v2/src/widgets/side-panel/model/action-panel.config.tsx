@@ -22,6 +22,7 @@ import { UploadTraceBoilForm } from '@/features/upload-boils';
 import { UpdateBasesForm } from '@/features/update-bases';
 import { DeleteEmployeeButton } from '@/features/delete-employee';
 import { EmployeeForm } from '@/features/process-employee';
+import { RecordCard } from '@/entities/record';
 
 interface IActionModeConfig {
   requiresRow: boolean;
@@ -41,6 +42,13 @@ export const ACTION_PANEL_CONFIG: Record<TSidePanelContext['mode'], IActionModeC
     headerTitle: null,
     getSubheader: () => null,
     renderForm: (_, plantData) => <UploadDocForm plantData={plantData} />,
+    renderButton: () => null,
+  },
+  productivity: {
+    requiresRow: true,
+    headerTitle: null,
+    getSubheader: () => null,
+    renderForm: () => null,
     renderButton: () => null,
   },
   wght_report: {
@@ -65,10 +73,6 @@ export const ACTION_PANEL_CONFIG: Record<TSidePanelContext['mode'], IActionModeC
     requiresRow: true,
     headerTitle: null,
     getSubheader: () => null,
-
-    // canRenderWithoutRow: true,
-    // getSubheader: (props) =>
-    //   props.row ? <UserFormSubheader row={props.row as TApplicationUserItem} /> : null,
     renderForm: (props) => (
       <EmployeeForm row={props.row as TApplicationEmployeeItem} mode={'edit'} />
     ),
@@ -136,7 +140,22 @@ export const ACTION_PANEL_CONFIG: Record<TSidePanelContext['mode'], IActionModeC
     renderForm: (props) => <ChangeStateForm {...props} />,
     renderButton: (props) => <CancelHistoryButton {...props} />,
   },
+  report_products: {
+    requiresRow: true,
+    headerTitle: null,
+    getSubheader: () => null,
+    renderForm: () => <UpdateBasesForm />,
+    renderButton: () => null,
+    canRenderWithoutRow: true,
+  },
   dash: {
+    requiresRow: false,
+    headerTitle: null,
+    getSubheader: () => null,
+    renderForm: () => null,
+    renderButton: () => null,
+  },
+  report_boils: {
     requiresRow: false,
     headerTitle: null,
     getSubheader: () => null,

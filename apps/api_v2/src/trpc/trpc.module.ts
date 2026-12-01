@@ -22,6 +22,7 @@ import { TraceBoilModule } from '../trace/boil/boil.module';
 import { TraceWeightingModule } from '../trace/weighting/weighting.module';
 import { BaseModule } from '../main/base/base.module';
 import { OccupationModule } from '../main/occupation/occupation.module';
+import { TraceProductivityModule } from 'src/trace/productivity/productivity.module';
 
 @Module({
   imports: [
@@ -46,6 +47,7 @@ import { OccupationModule } from '../main/occupation/occupation.module';
     TraceCanRecordModule,
     TraceInventoryModule,
     TraceWeightingModule,
+    TraceProductivityModule,
   ],
   providers: [
     {

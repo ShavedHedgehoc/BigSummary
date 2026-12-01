@@ -1,7 +1,7 @@
 'use client';
 
-import { useRecordListSearchParams } from '@/entities/record';
-import { useDashUiParams } from '../model/use-dash-ui-params';
+import { useRecordListSearchParams, useRecordUiParams } from '@/entities/record';
+
 import {
   Button,
   FilterSelector,
@@ -19,9 +19,10 @@ import { Search, SlidersHorizontal } from 'lucide-react';
 
 export default function DashFilter() {
   const isMobile = useIsMobile();
+  const { clearSelectedRecord } = useRecordUiParams();
 
   const [open, setOpen] = useState(false);
-  const { setParams: setUiParams } = useDashUiParams();
+
   const { plantData, params, setParams } = useRecordListSearchParams('dash');
   const plantListItems = useMemo<IListItem[]>(() => {
     if (!Array.isArray(plantData)) return [];
@@ -38,14 +39,13 @@ export default function DashFilter() {
   );
   const handlePlantChange = (value: string[] | null | undefined) => {
     setParams({ plants: value }, { shallow: false });
-    setUiParams({ selectedRecordId: null }, { shallow: true });
+    clearSelectedRecord();
   };
 
   const filterFields = (
     <FilterSelector
       id="dash-plant-selector"
-      className="w-full "
-      placeholder="Выберите площадку"
+      placeholder="Площадка"
       items={plantListItems}
       value={params.plants ?? []}
       onChange={handlePlantChange}
@@ -68,7 +68,6 @@ export default function DashFilter() {
           </SheetHeader>
           <div className="flex flex-col gap-4 px-2 py-4">
             {filterFields}
-
             <Button className="h-9 w-full text-xs" onClick={() => setOpen(false)}>
               <Search className="h-4 w-4 mr-2" /> Показать
             </Button>

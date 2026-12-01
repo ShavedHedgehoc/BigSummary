@@ -4,7 +4,7 @@ import {
   parseAsArrayOf,
   parseAsInteger,
   parseAsBoolean,
-  createSearchParamsCache,
+  // createSearchParamsCache,
   parseAsString,
 } from 'nuqs/server';
 
@@ -21,4 +21,4 @@ export const boilListParamsSchema = {
 } satisfies Record<keyof TGetApplicationLabBoilListInput, unknown>;
 
 export type BoilListParams = inferParserType<typeof boilListParamsSchema>;
-export const boilListParamsCache = createSearchParamsCache(boilListParamsSchema);
+// export const boilListParamsCache = createSearchParamsCache(boilListParamsSchema);

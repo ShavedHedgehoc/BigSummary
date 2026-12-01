@@ -42,7 +42,10 @@ export function FilterDatePicker({
           size="sm"
           variant="outline"
           className={cn(
-            'h-8 py-0 pl-3 pr-2 text-xs font-normal bg-background! flex items-center justify-between gap-2 min-w-50 shadow-none border-input w-full',
+            'h-8 py-0 pl-3 pr-2 text-xs font-normal bg-background! flex items-center justify-between gap-2',
+            // 'min-w-50 w-full',
+            'min-w-0 w-full',
+            'shadow-none border-input',
             className,
           )}
         >

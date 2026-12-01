@@ -1,7 +1,17 @@
-'use server';
+// 'use server';
 
-import { UnderConstructionCard } from '@/shared/ui';
+// import { ProductivityList } from '@/widgets/productivity-list';
 
-export default async function WeightSectionProductivityPage() {
-  return <UnderConstructionCard />;
+// type PageProps = {
+//   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+// };
+
+// export default async function WeightSectionProductivityPage({ searchParams }: PageProps) {
+//   return <ProductivityList searchParams={searchParams} />;
+// }
+
+import { ProductivityList } from '@/widgets/productivity-list';
+
+export default function WeightSectionProductivityPage() {
+  return <ProductivityList />;
 }

@@ -6,14 +6,14 @@ import { useUpdateUser } from '../api/use-update-user';
 import { trpc } from '@/shared/api';
 import React from 'react';
 import { ISelectorWithIconListItem } from '@/shared/ui';
-import { useUserListUiParams } from '@/entities/user/index.client';
+import { useUserUiParams } from '@/entities/user/index.server';
 
 interface IUseProcessUserFormProps {
   row?: TApplicationUserItem;
 }
 
 export const useUserEditTab = ({ row }: IUseProcessUserFormProps) => {
-  const { setParams: setUiParams } = useUserListUiParams();
+  const { clearSelectedUser } = useUserUiParams();
   const defaultValues = React.useMemo(
     () => ({
       name: row?.name ?? '',
@@ -50,7 +50,7 @@ export const useUserEditTab = ({ row }: IUseProcessUserFormProps) => {
       };
       await updateUserAsync(dto);
       reset(data);
-      setUiParams({ selectedUserId: null });
+      clearSelectedUser();
     } catch (error) {
       console.error('Ошибка обновления пользователя', error);
     }

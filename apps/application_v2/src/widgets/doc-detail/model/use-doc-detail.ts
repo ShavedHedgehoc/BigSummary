@@ -4,12 +4,18 @@ import { keepPreviousData } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
 import { docDetailProductListColumns } from '../ui/columns';
-import { useDocDetailSearchParams, useDocDetailUiParams } from '@/entities/doc';
+import { useDocDetailSearchParams } from '@/entities/doc';
+import { useRecordUiParams } from '@/entities/record';
 
 export function useDocDetail(docId?: number) {
   const isMobile = useIsMobile();
   const { params, setParams } = useDocDetailSearchParams();
-  const { params: uiParams, setParams: setUiParams } = useDocDetailUiParams();
+  const {
+    params: uiParams,
+    setParams: setUiParams,
+    clearSelectedRecord,
+    hasSelectedRecord: hasSelectedRow,
+  } = useRecordUiParams();
 
   const queryArgs = useMemo(() => {
     if (!docId) return null;
@@ -28,8 +34,6 @@ export function useDocDetail(docId?: number) {
     { staleTime: Infinity, gcTime: 1000 * 60 * 60 },
   );
 
-  const hasSelectedRow = uiParams.selectedRecordId !== '';
-
   const columns = useMemo(() => {
     const base = [...docDetailProductListColumns];
     return base.filter((col) => (isMobile ? !col.meta?.hideOnMobile : !col.meta?.hideOnDesktop));
@@ -38,12 +42,12 @@ export function useDocDetail(docId?: number) {
   const targetId = uiParams.selectedRecordId ? Number(uiParams.selectedRecordId) : null;
   const selectedRow =
     data?.rows && targetId ? data.rows.find((row) => row.id === targetId) : undefined;
-  const clearSelected = () => setUiParams({ selectedRecordId: '' });
 
   return {
     isMobile,
     params,
     setParams,
+    uiParams,
     setUiParams,
     isLoading,
     hasSelectedRow,
@@ -51,6 +55,6 @@ export function useDocDetail(docId?: number) {
     stateData,
     columns,
     selectedRow,
-    clearSelected,
+    clearSelected: clearSelectedRecord,
   };
 }

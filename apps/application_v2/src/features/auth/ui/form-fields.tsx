@@ -1,13 +1,13 @@
 import { Controller, useFormContext } from 'react-hook-form';
-// import { LoginFormValues } from "../model/schema";
 import { Button, ButtonGroup, Field, FieldError, FieldLabel, Input } from '@/shared/ui';
 import { cn } from '@/shared/lib';
 import { useState } from 'react';
 import { Eye } from 'lucide-react';
 import { TRegisterInput } from '@repo/schemas';
 
-export function NameField() {
+export function NameField({ variant = 'default' }: { variant?: 'default' | 'mobile' }) {
   const { control } = useFormContext<TRegisterInput>();
+  const isMobile = variant === 'mobile';
   return (
     <Controller
       name="name"
@@ -34,6 +34,7 @@ export function NameField() {
               'ring-0! ring-offset-0! shadow-none!',
               'outline-none! focus-visible:outline-none!',
               'focus:border-input focus-visible:border-input',
+              isMobile && 'h-12',
             )}
           />
           {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
@@ -43,8 +44,9 @@ export function NameField() {
   );
 }
 
-export function EmailField() {
+export function EmailField({ variant = 'default' }: { variant?: 'default' | 'mobile' }) {
   const { control } = useFormContext<TRegisterInput>();
+  const isMobile = variant === 'mobile';
   return (
     <Controller
       name="email"
@@ -71,6 +73,7 @@ export function EmailField() {
               'ring-0! ring-offset-0! shadow-none!',
               'outline-none! focus-visible:outline-none!',
               'focus:border-input focus-visible:border-input',
+              isMobile && 'h-12',
             )}
           />
           {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
@@ -80,9 +83,10 @@ export function EmailField() {
   );
 }
 
-export function PasswordField() {
+export function PasswordField({ variant = 'default' }: { variant?: 'default' | 'mobile' }) {
   const { control } = useFormContext<TRegisterInput>();
   const [isVisible, setIsVisible] = useState(false);
+  const isMobile = variant === 'mobile';
   return (
     <Controller
       name="password"
@@ -102,6 +106,7 @@ export function PasswordField() {
                 'ring-0! ring-offset-0! shadow-none!',
                 'outline-none! focus-visible:outline-none!',
                 'focus:border-input focus-visible:border-input',
+                isMobile && 'h-12',
               )}
             />
             <Button
@@ -110,6 +115,7 @@ export function PasswordField() {
               className={cn(
                 'border-l-0 ',
                 'focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:outline-none',
+                isMobile && 'h-12',
               )}
               onClick={(e) => {
                 e.preventDefault();

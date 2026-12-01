@@ -1,5 +1,5 @@
 import { parseAsString } from 'nuqs/server';
 
-export const canDashUiSchema = {
+export const canUiSchema = {
   selectedCanId: parseAsString.withDefault(''),
 };

@@ -4,15 +4,16 @@ import { useMemo } from 'react';
 import { useIsMobile } from '@/shared/lib';
 import { ScrollArea } from '@/shared/ui';
 import { DataTableNew } from '@/shared/ui/table-layout/ui/data-table-new';
-import { TApplicationTraceWeightingDetailItem } from '@repo/schemas';
+
 import { weightingDetailColumns } from './columns';
+import { useWeightingDetail } from '../model/use-weighting-detail';
 
 interface IWeightingDetailTableProps {
-  rows: TApplicationTraceWeightingDetailItem[];
   onClose?: () => void;
 }
 
-export function WeightingDetailTable({ rows, onClose }: IWeightingDetailTableProps) {
+export function WeightingDetailTable({ onClose }: IWeightingDetailTableProps) {
+  const { weightingDetailData, isFetching } = useWeightingDetail();
   const isMobile = useIsMobile();
   const columns = useMemo(() => {
     let base = weightingDetailColumns;
@@ -28,7 +29,8 @@ export function WeightingDetailTable({ rows, onClose }: IWeightingDetailTablePro
     <div className="h-full flex flex-col min-h-0">
       <ScrollArea className="h-full w-full min-h-0">
         <DataTableNew
-          data={rows ?? []}
+          data={weightingDetailData?.rows ?? []}
+          isLoading={isFetching}
           columns={columns}
           meta={{ onRowActionSuccess: onClose }}
           isCardTable={true}

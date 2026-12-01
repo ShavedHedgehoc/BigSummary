@@ -1,7 +1,5 @@
-'use server';
+import { ReportBoilList } from '@/widgets/report-boils-list';
 
-import { UnderConstructionCard } from '@/shared/ui';
-
-export default async function ReportBoilsPage() {
-  return <UnderConstructionCard />;
+export default function ReportBoilsPage() {
+  return <ReportBoilList />;
 }

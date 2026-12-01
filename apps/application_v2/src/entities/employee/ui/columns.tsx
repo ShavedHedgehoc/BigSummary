@@ -14,7 +14,7 @@ export const baseEmployeeColumns: ColumnDef<TApplicationEmployeeItem>[] = [
           <span className="font-medium leading-none text-[11px] truncate block">
             {row.original.name}
           </span>
-          <span className="text-[11px] text-muted-foreground mt-1 leading-none truncate block w-full">
+          <span className="text-[11px] text-muted-foreground mt-1 leading-none truncate block w-full tabular-nums">
             {row.original.barcode}
           </span>
         </div>
@@ -51,7 +51,7 @@ export const baseEmployeeColumns: ColumnDef<TApplicationEmployeeItem>[] = [
       return (
         <div className="flex flex-col min-w-0 max-w-40 text-xs">
           <span className="font-medium leading-none  truncate block">{row.original.name}</span>
-          <span className="text-muted-foreground mt-1 leading-none truncate block w-full">
+          <span className="text-muted-foreground mt-1 leading-none truncate block w-full tabular-nums">
             {row.original.barcode}
           </span>
         </div>
@@ -86,7 +86,7 @@ export const baseEmployeeColumns: ColumnDef<TApplicationEmployeeItem>[] = [
     accessorKey: 'barcode',
     meta: { grow: false, hideOnMobile: true, hideBelowXL: true },
     header: () => <div className="text-left  text-xs text-muted-foreground">Штрихкод</div>,
-    cell: ({ row }) => <div className="text-left">{row.original.barcode}</div>,
+    cell: ({ row }) => <div className="text-left tabular-nums">{row.original.barcode}</div>,
   },
   {
     accessorKey: 'role',

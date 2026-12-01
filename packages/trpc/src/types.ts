@@ -99,6 +99,15 @@ import type {
   TApplicationDeleteEmployeeResponse,
   TApplicationCreateEmployeeInput,
   TApplicationCreateEmployeeResponse,
+  TApplicationTraceProductivityListInput,
+  TApplicationTraceProductivityListResponse,
+  TApplicationTraceProductivityDetailListInput,
+  TApplicationTraceProductivityDetailListResponse,
+  TApplicationTraceWeightingDetailListResponse,
+  TApplicationTraceWeightingDetailListInput,
+  TApplicationBoilReportListResponse,
+  TApplicationGetDocReportInput,
+  TApplicationDocReportResponse,
 } from '@repo/schemas';
 
 export interface IHealthService {
@@ -203,6 +212,15 @@ export interface IApplicationTraceInventoryService {
   ) => Promise<TApplicationDeleteTraceInventoryResponse>;
 }
 
+export interface IApplicationTraceProductivityService {
+  getProductivityList: (
+    input: TApplicationTraceProductivityListInput,
+  ) => Promise<TApplicationTraceProductivityListResponse | null>;
+  getProductivityDetailList: (
+    input: TApplicationTraceProductivityDetailListInput,
+  ) => Promise<TApplicationTraceProductivityDetailListResponse | null>;
+}
+
 export interface IApplicationTraceCanService {
   getCanVolumesList: () => Promise<TApplicationTraceCanVolumeListResponse | null>;
   getCanDataList: (
@@ -219,6 +237,9 @@ export interface IApplicationTraceWeightingService {
   getWeightingList: (
     input: TApplicationTraceWeightingListInput,
   ) => Promise<TApplicationTraceWeightingListResponse | null>;
+  getWeightingDetailList: (
+    input: TApplicationTraceWeightingDetailListInput,
+  ) => Promise<TApplicationTraceWeightingDetailListResponse | null>;
 
   deleteWeighting: (
     input: TApplicationDeleteTraceWeightingInput,
@@ -233,6 +254,9 @@ export interface IApplicationBoilService {
   getBoilList: (
     input: TGetApplicationLabBoilListInput,
   ) => Promise<TApplicationBoilListResponse | null>;
+  getBoilReportList: (
+    input: TGetApplicationLabBoilListInput,
+  ) => Promise<TApplicationBoilReportListResponse | null>;
 }
 
 export interface IApplicationConveyorService {
@@ -249,6 +273,9 @@ export interface IApplicationConveyorService {
 
 export interface IApplicationDocService {
   getDocList: (input: TGetApplicationDocListInput) => Promise<TApplicationDocListResponse | null>;
+  getDocReport: (
+    input: TApplicationGetDocReportInput,
+  ) => Promise<TApplicationDocReportResponse | null>;
   deleteDoc: (input: TApplicationDeleteDocInput) => Promise<TApplicationDeleteDocResponse>;
   deleteDocRow: (input: TApplicationDeleteDocRowInput) => Promise<TApplicationDeleteDocRowResponse>;
   updateDocRow: (input: TApplicationUpdateDocRowInput) => Promise<TApplicationUpdateDocRowResponse>;
@@ -328,6 +355,7 @@ export interface ITrpcContext {
   applicationTraceCanStateService: IApplicationTraceCanStateService;
   applicationTraceCanService: IApplicationTraceCanService;
   applicationTracePlantService: IApplicationTracePlantService;
+  applicationTraceProductivityService: IApplicationTraceProductivityService;
   applicationTraceWeightingService: IApplicationTraceWeightingService;
   applicationBaseService: IApplicationBaseService;
   applicationBoilService: IApplicationBoilService;

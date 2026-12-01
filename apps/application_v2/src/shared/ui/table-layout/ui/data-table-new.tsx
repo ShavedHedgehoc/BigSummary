@@ -503,7 +503,7 @@ export function DataTableNew<TData, TValue>({
                 const hideBelowFullHD = colMeta?.hideBelowFullHD;
                 const hideBelowXL = colMeta?.hideBelowXL;
                 const showBelowXL = colMeta?.showBelowXL;
-
+                const hideBelowMD = colMeta?.hideBelowMD;
                 const isSelectColumn = header.id === 'select';
                 return (
                   <TableHead
@@ -519,6 +519,7 @@ export function DataTableNew<TData, TValue>({
                       'hover:bg-transparent! dark:hover:bg-transparent!',
                       shouldGrow && 'w-full',
                       'sticky top-0 z-10 bg-background backdrop-blur-sm',
+                      hideBelowMD && '@max-3xl:hidden',
                       hideBelowXL && '@max-5xl:hidden',
                       hideBelowFullHD && '@max-7xl:hidden',
                       showBelowXL && 'hidden @max-5xl:table-cell',
@@ -545,6 +546,7 @@ export function DataTableNew<TData, TValue>({
                 const shouldGrow = colMeta?.grow;
                 const hideBelowFullHD = colMeta?.hideBelowFullHD;
                 const hideBelowXL = colMeta?.hideBelowXL;
+                const hideBelowMD = colMeta?.hideBelowMD;
                 const showBelowXL = colMeta?.showBelowXL;
                 const isSelectColumn = cell.column.id === 'select';
                 return (
@@ -559,6 +561,7 @@ export function DataTableNew<TData, TValue>({
                       'group-odd:bg-muted/50',
                       'dark:group-odd:bg-muted/50',
                       hideBelowXL && '@max-5xl:hidden',
+                      hideBelowMD && '@max-3xl:hidden',
                       hideBelowFullHD && '@max-7xl:hidden',
                       showBelowXL && 'hidden @max-5xl:table-cell',
                       isSelectColumn && 'w-11 shrink-0! min-w-11 p-0 text-center',

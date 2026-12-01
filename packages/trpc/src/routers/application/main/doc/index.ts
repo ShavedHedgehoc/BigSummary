@@ -7,9 +7,11 @@ import {
   applicationDeleteDocRowOutputSchema,
   applicationDocDetailOutputSchema,
   applicationDocListOutputSchema,
+  applicationDocReportOutputSchema,
   applicationDocStatsResponseSchema,
   applicationGetCurrentDocInputSchema,
   applicationGetDocDetailInputSchema,
+  applicationGetDocReportInputSchema,
   applicationUpdateDocRowInputSchema,
   applicationUpdateDocRowOutputSchema,
   applicationUploadDocInputSchema,
@@ -23,6 +25,12 @@ export const applicationMainDocRouter = router({
     .output(applicationDocListOutputSchema.nullable())
     .query(async ({ ctx, input }) => {
       return ctx.applicationDocService.getDocList(input);
+    }),
+  getDocReport: publicProcedure
+    .input(applicationGetDocReportInputSchema)
+    .output(applicationDocReportOutputSchema.nullable())
+    .query(async ({ ctx, input }) => {
+      return ctx.applicationDocService.getDocReport(input);
     }),
   getStats: publicProcedure
     .input(getApplicationDocListInputSchema)

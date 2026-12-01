@@ -187,7 +187,34 @@ export class DocCommonService {
     return result;
   }
 
-  async getCurrentDocByPlantId(plantId: number): Promise<docs> {
+  async getDocByDateAndPlantId({
+    date,
+    plantId,
+  }: {
+    date: Date;
+    plantId: number;
+  }): Promise<docs | null> {
+    const moscowDateStr = new Date(date).toLocaleDateString('en-CA', {
+      timeZone: 'Europe/Moscow',
+    });
+
+    const startOfDay = new Date(`${moscowDateStr}T00:00:00+03:00`);
+    const endOfDay = new Date(`${moscowDateStr}T23:59:59.999+03:00`);
+
+    const doc = await pgPrisma.docs.findFirst({
+      where: {
+        plantId: plantId,
+        date: {
+          gte: startOfDay,
+          lte: endOfDay,
+        },
+      },
+    });
+
+    return doc;
+  }
+
+  async getCurrentDocByPlantId(plantId: number): Promise<docs | null> {
     const moscowDateStr = new Date().toLocaleDateString('en-CA', {
       timeZone: 'Europe/Moscow',
     });
@@ -208,7 +235,7 @@ export class DocCommonService {
     return doc;
   }
 
-  async getTomorrowDocByPlantId(plantId: number): Promise<docs> {
+  async getTomorrowDocByPlantId(plantId: number): Promise<docs | null> {
     const now = new Date();
     const tomorrow = new Date(now.getTime() + 24 * 60 * 60 * 1000);
 

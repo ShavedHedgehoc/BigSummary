@@ -3,7 +3,7 @@ import {
   type inferParserType,
   parseAsArrayOf,
   parseAsInteger,
-  createSearchParamsCache,
+  // createSearchParamsCache,
   parseAsString,
 } from 'nuqs/server';
 
@@ -16,4 +16,4 @@ export const conveyorListParamsSchema = {
 } satisfies Record<keyof TGetApplicationConveyorListInput, unknown>;
 
 export type ConveyorListParams = inferParserType<typeof conveyorListParamsSchema>;
-export const conveyorListParamsCache = createSearchParamsCache(conveyorListParamsSchema);
+// export const conveyorListParamsCache = createSearchParamsCache(conveyorListParamsSchema);

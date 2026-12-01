@@ -1,6 +1,6 @@
 import type { TGetApplicationUserListInput } from '@repo/schemas';
 import {
-  createSearchParamsCache,
+  // createSearchParamsCache,
   parseAsString,
   parseAsArrayOf,
   parseAsBoolean,
@@ -19,4 +19,4 @@ export const userListParamsSchema = {
 } satisfies Record<keyof TGetApplicationUserListInput, unknown>;
 
 export type UserListParams = inferParserType<typeof userListParamsSchema>;
-export const userListParamsCache = createSearchParamsCache(userListParamsSchema);
+// export const userListParamsCache = createSearchParamsCache(userListParamsSchema);

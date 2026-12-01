@@ -8,6 +8,7 @@ export function useDeleteHistory() {
       toast.success('Запись успешно удалена');
       utils.application.main.doc.getDetail.invalidate();
       utils.application.main.boil.getBoilList.invalidate();
+      utils.application.main.doc.getCurrentDoc.invalidate();
     },
     onError: (err) => {
       toast.error(err.message || 'Произошла ошибка при удалении');

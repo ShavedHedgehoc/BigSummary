@@ -72,18 +72,18 @@ export function DocListFilter({
   const filterFields = (
     <>
       <FilterDatePicker
-        className="w-full"
+        placeholder=""
         value={startDate}
         onChange={(val) => onDateChange('start', val)}
       />
       <FilterDatePicker
-        className="w-full"
+        placeholder=""
         value={endDate}
         onChange={(val) => onDateChange('end', val)}
       />
       <FilterSelector
         id={plantSelectorId}
-        className="w-full"
+        placeholder="Площадка"
         items={plantListItems}
         value={selectedPlants}
         onChange={(value) => onFilterChange({ plants: value })}

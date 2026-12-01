@@ -3,116 +3,85 @@ import { ColumnDef } from '@tanstack/react-table';
 import { UserRolesCell } from './user-roles-cell';
 import { UserBannedCell } from './user-banned-cell';
 import { UserNameCell } from './user-name-cell';
+import { createFullHdColumn, createMdColumn, createMobileColumn } from '@/shared/ui';
 
-export const baseUserColumns: ColumnDef<TApplicationUserItem>[] = [
-  /* Мобильные колонки, показываются либо они, либо форма */
-  {
-    id: 'mobile-user-info',
-    meta: { grow: false, hideOnDesktop: true },
-    header: () => <div className="text-left text-xs text-muted-foreground">Пользователь</div>,
-    cell: ({ row }) => {
-      return (
-        <div className="flex flex-col min-w-0 max-w-40">
-          <span className="font-medium leading-none text-[11px] truncate block">
-            {row.original.name}
-          </span>
-          <span className="text-[11px] text-muted-foreground mt-1 leading-none truncate block w-full">
-            {row.original.email}
-          </span>
-        </div>
-      );
-    },
-  },
-  {
-    accessorKey: 'mobile-roles',
-    meta: { grow: true, hideOnDesktop: true },
-    header: () => <div className="text-center  text-xs text-muted-foreground"></div>,
-    cell: ({ row: { original: user } }) => (
-      <UserRolesCell roles={user.roles ?? []} isMobile={true} />
-    ),
-  },
-  {
-    accessorKey: 'mobile-access',
-    meta: { grow: true, hideOnDesktop: true },
-    header: () => <div className="text-center text-xs text-muted-foreground"></div>,
-    cell: ({ row: { original: user } }) => <UserBannedCell user={user} showTitle={false} />,
-  },
-  /* 
-  Колонки для экранов меньше FullHD, показываются вместе с формой, пока есть место. 
-  Если места нет и форма активна - заменяются на форму.
-   header всегда text-xs text-muted-foreground
-   cell text-[11px]
-  */
-  {
-    id: 'md-user-info',
-    meta: { grow: false, hideOnMobile: true, showBelowXL: true },
-    header: () => <div className="text-xs text-muted-foreground text-left">Пользователь</div>,
-    cell: ({ row }) => <UserNameCell user={row.original} showEmail={true} />,
-  },
-  {
-    accessorKey: 'md-access',
-    meta: { grow: false, hideOnMobile: true, showBelowXL: true },
-    header: () => <div className="text-center  text-xs text-muted-foreground">Доступ</div>,
-    cell: ({ row: { original: user } }) => <UserBannedCell user={user} showTitle={false} />,
-  },
-  {
-    accessorKey: 'md-plant',
-    meta: { grow: false, hideOnMobile: true, showBelowXL: true },
-    header: () => <div className="text-left text-xs text-muted-foreground">П</div>,
-    cell: ({ row }) => {
-      const plantName = row.original.user_settings?.plant ?? '-';
-      const firstLetter = plantName.charAt(0).toUpperCase();
-
-      return (
-        <div className="text-left font-medium">
-          <span className="text-left text-xs">{firstLetter}</span>
-        </div>
-      );
-    },
-  },
-  {
-    accessorKey: 'md-roles',
-    meta: { grow: false, hideOnMobile: true, showBelowXL: true },
-    header: () => <div className="text-left  text-xs text-muted-foreground">Роли</div>,
-    cell: ({ row: { original: user } }) => (
-      <UserRolesCell roles={user.roles ?? []} isMobile={true} />
-    ),
-  },
-  /* Колонки для FullHD и больше. Показываются всегда вместе с формой 
-  header всегда text-xs text-muted-foreground
-  */
-  {
-    accessorKey: 'name',
-    meta: { grow: false, hideOnMobile: true, hideBelowXL: true },
-    header: () => <div className="text-left text-xs text-muted-foreground pl-3">Пользователь</div>,
-    cell: ({ row }) => <UserNameCell user={row.original} />,
-  },
-  {
-    accessorKey: 'email',
-    meta: { grow: false, hideOnMobile: true, hideBelowXL: true },
-    header: () => <div className="text-left  text-xs text-muted-foreground">Электопочта</div>,
-    cell: ({ row }) => <div className="text-left  ">{row.original.email}</div>,
-  },
-  {
-    accessorKey: 'plant',
-    meta: { grow: false, hideOnMobile: true, hideBelowXL: true },
-    header: () => <div className="text-left text-xs text-muted-foreground ">Площадка</div>,
-    cell: ({ row }) => <div className="text-left ">{row.original.user_settings?.plant ?? '-'}</div>,
-  },
-  {
-    accessorKey: 'roles',
-    meta: { grow: false, hideOnMobile: true, hideBelowXL: true },
-    header: () => <div className="pl-2 text-left text-xs text-muted-foreground">Роли</div>,
-    cell: ({ row: { original: user } }) => <UserRolesCell roles={user.roles ?? []} />,
-  },
-  {
-    accessorKey: 'access',
-    meta: { grow: false, hideOnMobile: true, hideBelowXL: true },
-    header: () => <div className="text-center  text-xs text-muted-foreground">Доступ</div>,
-    cell: ({ row: { original: user } }) => <UserBannedCell user={user} />,
-  },
-  /* 
-  Селектор. Показывается на всех экранах 
-  Перенесен в виджеты.
-  */
+type UserListColumn = ColumnDef<TApplicationUserItem>;
+const mobileColumns: UserListColumn[] = [
+  createMobileColumn({
+    key: 'mobile-user-info',
+    title: 'Пользователь',
+    renderValue: (user) => <UserNameCell user={user} showEmail compact />,
+  }),
+  createMobileColumn({
+    key: 'mobile-roles',
+    grow: true,
+    align: 'center',
+    title: '',
+    renderValue: (user) => <UserRolesCell roles={user.roles ?? []} isMobile={true} />,
+  }),
+  createMobileColumn({
+    key: 'mobile-access',
+    grow: true,
+    align: 'center',
+    title: '',
+    renderValue: (user) => <UserBannedCell user={user} showTitle={false} />,
+  }),
 ];
+
+const mdColumns: UserListColumn[] = [
+  createMdColumn({
+    key: 'md-user-info',
+    title: 'Пользователь',
+    renderValue: (user) => <UserNameCell user={user} showEmail />,
+  }),
+  createMdColumn({
+    key: 'md-access',
+    title: 'Доступ',
+    align: 'center',
+    renderValue: (user) => <UserBannedCell user={user} showTitle={false} />,
+  }),
+  createMdColumn({
+    key: 'md-plant',
+    title: 'П',
+    cellClassName: 'font-medium text-xs',
+    renderValue: (user) => user.user_settings?.plant?.charAt(0).toUpperCase(),
+  }),
+  createMdColumn({
+    key: 'md-roles',
+    title: 'Роли',
+    renderValue: (user) => <UserRolesCell roles={user.roles ?? []} isMobile />,
+  }),
+];
+
+const fullHdColumns: UserListColumn[] = [
+  createFullHdColumn({
+    key: 'name',
+    title: 'Пользователь',
+    headerClassName: 'pl-3',
+    renderValue: (user) => <UserNameCell user={user} />,
+  }),
+  createFullHdColumn({
+    key: 'email',
+    title: 'Электропочта',
+    renderValue: (user) => user.email,
+  }),
+  createFullHdColumn({
+    key: 'plant',
+    title: 'Площадка',
+    renderValue: (user) => user.user_settings?.plant,
+  }),
+  createFullHdColumn({
+    key: 'roles',
+    title: 'Роли',
+    headerClassName: 'pl-2',
+    renderValue: (user) => <UserRolesCell roles={user.roles ?? []} />,
+  }),
+  createFullHdColumn({
+    key: 'access',
+    title: 'Доступ',
+    align: 'center',
+    renderValue: (user) => <UserBannedCell user={user} />,
+  }),
+];
+
+export const baseUserColumns: UserListColumn[] = [...mobileColumns, ...mdColumns, ...fullHdColumns];

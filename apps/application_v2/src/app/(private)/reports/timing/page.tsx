@@ -1,7 +1,16 @@
-'use server';
+// 'use server';
 
-import { UnderConstructionCard } from '@/shared/ui';
+// import { ReportProductList } from '@/widgets/report-product-list';
 
-export default async function ReportTimingPage() {
-  return <UnderConstructionCard />;
+// type PageProps = {
+//   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+// };
+// export default async function ReportTimingPage({ searchParams }: PageProps) {
+//   return <ReportProductList searchParams={searchParams} />;
+// }
+
+import { ReportProductList } from '@/widgets/report-product-list';
+
+export default function ReportTimingPage() {
+  return <ReportProductList />;
 }

@@ -1,10 +1,10 @@
 import { throttle } from 'nuqs';
 import { ComponentProps } from 'react';
 import { CanDashFilter } from '@/features/filter-can-dash';
-import { useCanDashSearchParams, useCanDashUiParams } from '@/entities/can';
+import { useCanDashSearchParams, useCanUiParams } from '@/entities/can';
 
 export default function TechCanDashFilter() {
-  const { setParams: setUiParams } = useCanDashUiParams();
+  const { clearSelectedCan } = useCanUiParams();
   const { params, setParams, plantData, stateData, volumeData } = useCanDashSearchParams();
 
   type TFilterProps = ComponentProps<typeof CanDashFilter>;
@@ -16,12 +16,12 @@ export default function TechCanDashFilter() {
       { ...newFilters },
       { shallow: false, throttleMs: 500, limitUrlUpdates: throttle(500) },
     );
-    setUiParams({ selectedCanId: null }, { shallow: true });
+    clearSelectedCan();
   };
 
   const onFilterChange = (newFilters: TChangeArgs) => {
     setParams({ ...newFilters }, { shallow: false });
-    setUiParams({ selectedCanId: null }, { shallow: true });
+    clearSelectedCan();
   };
 
   const resetParams = () => {
@@ -41,7 +41,7 @@ export default function TechCanDashFilter() {
 
   const handleResetAll = () => {
     resetParams();
-    setUiParams({ selectedCanId: null }, { shallow: true });
+    clearSelectedCan();
   };
 
   return (

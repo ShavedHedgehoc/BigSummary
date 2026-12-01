@@ -34,6 +34,7 @@ import { ApplicationTraceWeightingService } from '../trace/weighting/application
 import { ApplicationBaseService } from '../main/base/application.base.service';
 import { ApplicationOccupationService } from '../main/occupation/application.occupation.service';
 import { ApplicationEmployeeService } from '../main/employee/application.employee.service';
+import { ApplicationTraceProductivityService } from '../trace/productivity/application.productivity.service';
 
 @Injectable()
 export class TrpcService {
@@ -47,6 +48,10 @@ export class TrpcService {
     private readonly applicationTraceInventoryService: ApplicationTraceInventoryService,
     @Inject(forwardRef(() => ApplicationTraceWeightingService))
     private readonly applicationTraceWeightingService: ApplicationTraceWeightingService,
+
+    @Inject(forwardRef(() => ApplicationTraceProductivityService))
+    private readonly applicationTraceProductivityService: ApplicationTraceProductivityService,
+
     @Inject(forwardRef(() => ApplicationTraceBoilService))
     private readonly applicationTraceBoilService: ApplicationTraceBoilService,
     @Inject(forwardRef(() => ApplicationTraceCanService))
@@ -136,6 +141,7 @@ export class TrpcService {
       applicationTracePlantService: this.applicationTracePlantService,
       applicationTraceCanService: this.applicationTraceCanService,
       applicationTraceBoilService: this.applicationTraceBoilService,
+      applicationTraceProductivityService: this.applicationTraceProductivityService,
       applicationBaseService: this.applicationBaseService,
       applicationBoilService: this.applicationBoilService,
       applicationConveyorService: this.applicationConveyorService,

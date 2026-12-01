@@ -1,7 +1,7 @@
 import { TApplicationUserItem } from '@repo/schemas';
 import { useChangeUserAccess } from '../api/use-change-user-access';
 import { useResetUserPassword } from '../api/use-reset-user-password';
-import { useUserListUiParams } from '@/entities/user/index.client';
+import { useUserUiParams } from '@/entities/user/index.server';
 
 interface IUseUserActionTabProps {
   row?: TApplicationUserItem;
@@ -10,14 +10,14 @@ interface IUseUserActionTabProps {
 export const useUserActionTab = ({ row }: IUseUserActionTabProps) => {
   const { changeUserAccessAsync, isPending: changeAccessPending } = useChangeUserAccess();
   const { isPending: resetPasswordPending } = useResetUserPassword();
-  const { setParams: setUiParams } = useUserListUiParams();
+  const { clearSelectedUser, openResetPasswordDialog } = useUserUiParams();
 
   const handleChangeUserAccessClick = async () => {
     if (!row?.id) return;
     try {
       await changeUserAccessAsync({ id: row.id });
 
-      setUiParams({ selectedUserId: null });
+      clearSelectedUser();
     } catch (e) {
       console.error('Ошибка смены доступа', e);
     }
@@ -25,7 +25,7 @@ export const useUserActionTab = ({ row }: IUseUserActionTabProps) => {
 
   const handleResetUserPasswordClick = () => {
     if (row?.id) {
-      setUiParams({ resetPasswordUserId: String(row.id) }, { shallow: true });
+      openResetPasswordDialog(row.id);
     }
   };
   const isActionDisabled = !row || changeAccessPending || resetPasswordPending;

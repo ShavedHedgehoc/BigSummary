@@ -8,7 +8,7 @@ import {
   parseAsArrayOf,
   parseAsInteger,
   parseAsIsoDate,
-  createSearchParamsCache,
+  // createSearchParamsCache,
   parseAsString,
   parseAsBoolean,
 } from 'nuqs/server';
@@ -23,7 +23,7 @@ export const inventoryListParamsSchema = {
 } satisfies Record<keyof TApplicationGetTraceInventoryListInput, unknown>;
 
 export type InventoryListParams = inferParserType<typeof inventoryListParamsSchema>;
-export const inventoryListParamsCache = createSearchParamsCache(inventoryListParamsSchema);
+// export const inventoryListParamsCache = createSearchParamsCache(inventoryListParamsSchema);
 
 export const inventoryDetailParamsSchema = {
   productCode: parseAsString.withDefault(''),

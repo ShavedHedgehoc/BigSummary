@@ -30,14 +30,34 @@ const geistMono = localFont({
   preload: false,
 });
 
+// export default function RootLayout({ children }: { children: React.ReactNode }) {
+//   return (
+//     <html lang="ru" className={cn(geistMono.variable, inter.variable)} suppressHydrationWarning>
+//       <body
+//         className={cn(
+//           inter.className,
+//           'bg-background text-foreground font-sans antialiased',
+//           'min-h-svh h-svh w-screen overflow-hidden flex flex-col',
+//         )}
+//       >
+//         <AppProvider>{children}</AppProvider>
+//       </body>
+//     </html>
+//   );
+// }
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ru" className={cn(geistMono.variable, inter.variable)} suppressHydrationWarning>
+    <html
+      lang="ru"
+      className={cn(geistMono.variable, inter.variable, 'h-full overflow-hidden')}
+      suppressHydrationWarning
+    >
       <body
         className={cn(
           inter.className,
           'bg-background text-foreground font-sans antialiased',
-          'min-h-svh h-svh w-screen overflow-hidden flex flex-col',
+          'fixed inset-0 w-full overflow-hidden flex flex-col min-h-0',
+          'pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]',
         )}
       >
         <AppProvider>{children}</AppProvider>

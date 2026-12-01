@@ -1,1 +1,1 @@
-export { useCanDashUiParams } from './use-can-dash-ui-params';
+export { canUiSchema } from './ui-schema';

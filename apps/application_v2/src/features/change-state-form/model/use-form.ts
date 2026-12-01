@@ -109,6 +109,7 @@ export const useChangeStateForm = (props: THistoryMutationContextProps, onClose?
         await createHistoryAsync(dto);
       }
       if (mode === 'laboratory_products' || mode === 'foreman') {
+        console.log(props.row.id);
         const dto: TCreateHistoryInput = {
           record_id: props.row.id,
           boil_value: null,

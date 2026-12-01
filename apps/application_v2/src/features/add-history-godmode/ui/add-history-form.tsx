@@ -1,20 +1,42 @@
 import { Button, Field, FieldError, FieldLabel, SelectorWithIcon, Textarea } from '@/shared/ui';
 import { useAddHistoryForm } from '../model';
-import { TApplicationDocDetailRowItem } from '@repo/schemas';
+import {
+  // TApplicationBoilItem,
+  TApplicationBoilReportItem,
+  TApplicationDocDetailRowItem,
+} from '@repo/schemas';
 import { Controller, FormProvider } from 'react-hook-form';
 import { ClipboardList, RotateCcw, Save } from 'lucide-react';
 
-interface IAddHistoryFormProps {
-  row?: TApplicationDocDetailRowItem;
-  onSuccess: () => void;
-}
+// interface IAddHistoryFormProps {
+//   row?: TApplicationDocDetailRowItem;
+//   onSuccess: () => void;
+// }
 
-export function AddHistoryForm({ row, onSuccess }: IAddHistoryFormProps) {
-  const { form, onSubmit, resetDisable, submitDisable, states } = useAddHistoryForm({
-    row,
-    onSuccess,
-  });
-  if (!row) return;
+type TAddHistoryFormProps =
+  | {
+      mode: 'product';
+      row?: TApplicationDocDetailRowItem;
+      onSuccess: () => void;
+    }
+  | {
+      mode: 'boil';
+      row?: TApplicationBoilReportItem;
+      onSuccess: () => void;
+    };
+
+export function AddHistoryForm(
+  props: TAddHistoryFormProps,
+  // { row, onSuccess }: IAddHistoryFormProps
+) {
+  const { form, onSubmit, resetDisable, submitDisable, states } = useAddHistoryForm(
+    props,
+    //   {
+    //   row,
+    //   onSuccess,
+    // }
+  );
+  if (!props.row) return;
   const { control, setValue, reset } = form;
 
   return (

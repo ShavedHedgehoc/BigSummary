@@ -68,7 +68,13 @@ export function FilterSelector<T extends string>({
           variant="outline"
           size="sm"
           className={cn(
-            'h-8 py-0 pl-3 pr-2 text-xs font-normal bg-background! flex items-center justify-between gap-2 min-w-50 shadow-none w-full',
+            'h-8 py-0 pl-3 pr-2',
+            'text-xs font-normal',
+            'bg-background!',
+            'flex items-center justify-between gap-2',
+            'min-w-0 w-full',
+            // 'min-w-50 w-full',
+            'shadow-none',
             className,
           )}
         >

@@ -51,7 +51,8 @@ export function FilterMultiSelector<T extends string>({
       newSelected.add(itemValue);
     }
     const arrayResult = Array.from(newSelected);
-    onChange(arrayResult.length > 0 ? arrayResult : undefined);
+    // onChange(arrayResult.length > 0 ? arrayResult : undefined);
+    onChange(arrayResult);
   };
 
   const handleClearAll = (e: React.MouseEvent | React.KeyboardEvent) => {
@@ -67,7 +68,13 @@ export function FilterMultiSelector<T extends string>({
           variant="outline"
           size="sm"
           className={cn(
-            'h-8 py-0 pl-3 pr-2 text-xs font-normal bg-background! flex items-center justify-between gap-2 min-w-50 shadow-none',
+            'h-8 py-0 pl-3 pr-2',
+            'text-xs font-normal',
+            'bg-background!',
+            'flex items-center justify-between gap-2',
+            // 'min-w-50',
+            'min-w-0 w-full',
+            'shadow-none',
             className,
           )}
         >

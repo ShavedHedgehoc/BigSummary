@@ -1,7 +1,7 @@
 import { getTomorrow } from '@/shared/lib';
 import type { TApplicationTraceWeightingListInput } from '@repo/schemas';
 import {
-  createSearchParamsCache,
+  // createSearchParamsCache,
   parseAsString,
   parseAsArrayOf,
   parseAsIsoDate,
@@ -17,6 +17,6 @@ export const traceWeightingListParamsSchema = {
   excludeProductIds: parseAsArrayOf(parseAsString).withDefault([]),
 } satisfies Record<keyof TApplicationTraceWeightingListInput, unknown>;
 
-export const TraceWeightingListParamsCache = createSearchParamsCache(
-  traceWeightingListParamsSchema,
-);
+// export const TraceWeightingListParamsCache = createSearchParamsCache(
+//   traceWeightingListParamsSchema,
+// );

@@ -1,6 +1,6 @@
 'use client';
 
-import { useIsMobile } from '@/shared/lib';
+import { cn, useIsMobile } from '@/shared/lib';
 import {
   Button,
   FilterDatePicker,
@@ -126,6 +126,7 @@ export function WeightingListFilter({
       <FilterSelector
         id={compareSelectorId}
         className="w-full"
+
         placeholder="Совпадения"
         items={compareListItems}
         value={compareValue}
@@ -184,8 +185,16 @@ export function WeightingListFilter({
 
   return (
     <div className="@container w-full">
-      <div className="flex flex-row items-end gap-5 w-full max-w-none @max-6xl:gep-3 @max-6xl:flex-col @max-6xl:items-stretch">
-        <div className="grid grid-cols-5 gap-3 w-full max-w-6xl items-end @max-6xl:grid-cols-3 @max-4xl:grid-cols-2">
+      {/* <div className="flex flex-row items-end gap-5 w-full max-w-none @max-6xl:gap-3 @max-6xl:flex-col @max-6xl:items-stretch"> */}
+      <div className="flex flex-row items-end gap-3 w-full max-w-none @max-6xl:flex-col @max-6xl:items-stretch">
+        <div
+          className={cn(
+            'grid grid-cols-5 gap-3',
+            // "w-full",
+            'min-w-0 flex-1',
+            'max-w-6xl items-end @max-6xl:grid-cols-3 @max-4xl:grid-cols-2',
+          )}
+        >
           {renderFilterFields()}
         </div>
         <div className="flex items-center gap-2 shrink-0 @max-6xl:w-full">

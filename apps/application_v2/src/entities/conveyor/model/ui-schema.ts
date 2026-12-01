@@ -1,5 +1,5 @@
 import { parseAsString } from 'nuqs/server';
 
-export const conveyorListUiSchema = {
+export const conveyorUiSchema = {
   selectedConveyorId: parseAsString.withDefault(''),
 };

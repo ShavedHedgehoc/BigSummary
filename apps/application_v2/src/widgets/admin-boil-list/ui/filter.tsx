@@ -1,12 +1,11 @@
 import { BoilListFilter } from '@/features/filter-boil-list';
-import { useAdminBoilList } from '../model/use-admin-boil-list';
 import { throttle } from 'nuqs';
 import { ComponentProps } from 'react';
-import { useBoilListSearchParams } from '@/entities/boil';
+import { useBoilListSearchParams, useBoilUiParams } from '@/entities/boil';
 
 export default function AdminBoilListFilter() {
-  const { setUiParams } = useAdminBoilList();
-  const { params, setParams, stateData, plantData } = useBoilListSearchParams('lab');
+  const { clearSelectedBoil } = useBoilUiParams();
+  const { params, setParams, stateData, plantData } = useBoilListSearchParams('admin');
 
   type TFilterProps = ComponentProps<typeof BoilListFilter>;
   type TThrottleArgs = Parameters<TFilterProps['onFilterChangeThrottle']>[0];
@@ -15,14 +14,14 @@ export default function AdminBoilListFilter() {
   const onFilterChangeThrottle = (newFilters: TThrottleArgs) => {
     setParams(
       { ...newFilters, page: 1 },
-      { shallow: false, throttleMs: 500, limitUrlUpdates: throttle(500) },
+      { shallow: true, throttleMs: 500, limitUrlUpdates: throttle(500) },
     );
-    setUiParams({ selectedBoilId: null }, { shallow: true });
+    clearSelectedBoil();
   };
 
   const onFilterChange = (newFilters: TChangeArgs) => {
-    setParams({ ...newFilters, page: 1 }, { shallow: false });
-    setUiParams({ selectedBoilId: null }, { shallow: true });
+    setParams({ ...newFilters, page: 1 }, { shallow: true });
+    clearSelectedBoil();
   };
 
   const resetParams = () => {
@@ -45,7 +44,7 @@ export default function AdminBoilListFilter() {
   const handleReset = () => resetParams();
   const handleResetAll = () => {
     resetParams();
-    setUiParams({ selectedBoilId: null }, { shallow: true });
+    clearSelectedBoil();
   };
 
   return (

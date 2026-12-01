@@ -620,3 +620,75 @@ view vw_FinalBatchStatus {
 
  @@unique([BatchPK, ProductId])  
 }
+
+view vw_WeightingDepartmentRaw {
+  WeightingsPK Int      @unique
+  DocumentPK   Int
+  CreateDate   DateTime?
+  AuthorPK     Int
+  AuthorName   String
+  PlantAlias   String?
+  Quantity     Float
+}
+
+view vw_WeightingDepartmentDetail {
+  WeightingsPK Int       @unique
+  DocumentPK   Int
+  CreateDate   DateTime?
+  AuthorPK     Int
+  BatchName    String
+  ProductId    String
+  ProductName  String
+  LotName      String
+  Quantity     Float
+}
+
+view vw_WeightingDetails {
+  WeightingId           Int       @unique
+  BatchId               Int
+  BatchDate             DateTime?
+  ContainerId           Int?
+  ProductId             String
+  ProductName           String?
+  LotName               String?
+  Quantity              Float
+  AuthorName            String?
+  WeightingDate         DateTime?
+  ContainerRecordsCount Int
+  LoadingDate           DateTime?  
+}
+
+view vw_CanCurrentState {
+  id                 Int       @unique
+  name               String
+  volume             Float?
+  orderValue         Int?
+  stateId            Int?
+  plantId            Int?
+  baseContain        String?
+  baseContainMarking String?
+  stateValue         String?
+  state              String?
+  stateTime          DateTime?
+  author             String?
+  transit            Boolean?
+  plant              String?
+
+  @@map("vw_CanCurrentState")
+}
+
+view vw_CanRecordHistory {
+  id                 Int       @unique
+  canId              Int
+  rn                 Int
+  state              String?
+  stateValue         String?
+  stateTime          DateTime?
+  author             String?
+  baseContain        String?
+  baseContainMarking String?
+
+  @@map("vw_CanRecordHistory")
+}
+
+

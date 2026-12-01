@@ -10,7 +10,7 @@ import {
 
 import { trpc } from '@/shared/api';
 import { ISelectorWithIconListItem } from '@/shared/ui';
-import { useEmployeeListUiParams } from '@/entities/employee';
+import { useEmployeeUiParams } from '@/entities/employee';
 import { employeeFormSchema, EmployeeFormValues } from '../schema';
 import { useUpdateEmployee } from '../api/use-update-employee';
 import { useCreateEmployee } from '../api/use-create-employee';
@@ -25,7 +25,7 @@ interface IUseEmployeeFormProps {
 
 export const useEmployeeForm = ({ mode, row, onSuccess }: IUseEmployeeFormProps) => {
   const isEditMode = mode === 'edit';
-  const { setParams: setUiParams } = useEmployeeListUiParams();
+  const { clearSelectedEmployee } = useEmployeeUiParams();
 
   const defaultValues = React.useMemo<EmployeeFormValues>(
     () => ({
@@ -66,7 +66,7 @@ export const useEmployeeForm = ({ mode, row, onSuccess }: IUseEmployeeFormProps)
         };
         await updateEmployeeAsync(updateDto);
         reset(data);
-        setUiParams({ selectedEmployeeId: null });
+        clearSelectedEmployee();
       } else {
         const createDto: TApplicationCreateEmployeeInput = {
           name: data.name,
@@ -77,7 +77,7 @@ export const useEmployeeForm = ({ mode, row, onSuccess }: IUseEmployeeFormProps)
         };
         await createEmployeeAsync(createDto);
         reset(defaultValues);
-        setUiParams({ selectedEmployeeId: null });
+        clearSelectedEmployee();
       }
 
       onSuccess?.();

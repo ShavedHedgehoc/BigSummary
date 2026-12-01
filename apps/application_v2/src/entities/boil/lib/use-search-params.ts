@@ -9,17 +9,18 @@ import { DB_HISTORY_STATUSES } from '@/shared/constants';
 import { useMemo } from 'react';
 import { useUserSettings } from '@/entities/user/index.client';
 
-type TBoilSearchMode = 'lab' | 'technologist' | 'admin';
+type TBoilSearchMode = 'lab' | 'technologist' | 'admin' | 'report';
 
 const DEFAULT_STATES: Record<TBoilSearchMode, THistoryStatus[]> = {
   lab: [DB_HISTORY_STATUSES.BASE_CHECK],
   technologist: [],
   admin: [],
+  report: [],
 } as const;
 
-export function useBoilListSearchParams(mode: TBoilSearchMode) {
+function useBaseBoilSearchParams(mode: TBoilSearchMode) {
   const { defaultPlantId, hasDefaultPlant } = useUserSettings();
-  /* Справочники */
+
   const { data: stateData } = trpc.application.main.historyType.getBoilHistoryTypeList.useQuery(
     undefined,
     { staleTime: Infinity, gcTime: 1000 * 60 * 60 },
@@ -30,13 +31,11 @@ export function useBoilListSearchParams(mode: TBoilSearchMode) {
     gcTime: 1000 * 60 * 60,
   });
 
-  /* Значения по умолчанию */
   const targetStatusValues = DEFAULT_STATES[mode];
   const defaultStatusIds = stateData
     ? stateData.filter((row) => targetStatusValues.includes(row.value)).map((row) => String(row.id))
     : undefined;
 
-  // const firstPlantId = plantData && plantData.length > 0 ? String(plantData[0].id) : undefined;
   const plantIdForReplace = useMemo(() => {
     if (hasDefaultPlant && defaultPlantId !== null) {
       return String(defaultPlantId);
@@ -56,42 +55,52 @@ export function useBoilListSearchParams(mode: TBoilSearchMode) {
     [defaultStatusIds, plantIdForReplace],
   );
 
-  const [params, setParams] = useQueryStates(
-    {
-      ...dynamicSchema,
-      states: boilListParamsSchema.states.withDefault(defaultStatusIds ?? []),
-      plants: boilListParamsSchema.plants.withDefault(plantIdForReplace ? [plantIdForReplace] : []),
-    },
-    {
-      shallow: true,
-      history: 'replace',
-    },
-  );
+  const [params, setParams] = useQueryStates(dynamicSchema, {
+    shallow: true,
+    history: 'replace',
+  });
 
-  const queryParams = {
-    ...params,
-    states: params.states,
-    plants: params.plants,
-  };
-
-  /* Основной запрос */
   const isQueryEnabled = defaultStatusIds !== undefined && plantIdForReplace !== undefined;
-  const { data: boilListData, isLoading } = trpc.application.main.boil.getBoilList.useQuery(
-    queryParams,
-    {
-      placeholderData: keepPreviousData,
-      staleTime: 30 * 1000,
-      refetchInterval: 30 * 1000,
-      enabled: isQueryEnabled,
-    },
-  );
 
   return {
-    params: queryParams,
+    params,
     setParams,
-    data: boilListData,
     stateData: stateData ?? [],
     plantData: plantData ?? [],
+    isQueryEnabled,
+  };
+}
+
+export function useBoilListSearchParams(mode: Exclude<TBoilSearchMode, 'report'>) {
+  const { isQueryEnabled, ...base } = useBaseBoilSearchParams(mode);
+
+  const { data, isLoading } = trpc.application.main.boil.getBoilList.useQuery(base.params, {
+    placeholderData: keepPreviousData,
+    staleTime: 30 * 1000,
+    refetchInterval: 30 * 1000,
+    enabled: isQueryEnabled,
+  });
+
+  return {
+    ...base,
+    data,
+    isLoading: isLoading || !isQueryEnabled,
+  };
+}
+
+export function useBoilReportSearchParams() {
+  const { isQueryEnabled, ...base } = useBaseBoilSearchParams('report');
+
+  const { data, isLoading } = trpc.application.main.boil.getBoilReportList.useQuery(base.params, {
+    placeholderData: keepPreviousData,
+    staleTime: 30 * 1000,
+    refetchInterval: 30 * 1000,
+    enabled: isQueryEnabled,
+  });
+
+  return {
+    ...base,
+    data,
     isLoading: isLoading || !isQueryEnabled,
   };
 }

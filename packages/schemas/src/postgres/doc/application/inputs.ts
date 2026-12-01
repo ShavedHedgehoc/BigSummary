@@ -125,3 +125,12 @@ export type TApplicationGetDocStatsInput = z.infer<typeof applicationGetDocStats
 
 export type TApplicationGetDocDetailInput = z.infer<typeof applicationGetDocDetailInputSchema>;
 export type TApplicationGetCurrentDocInput = z.infer<typeof applicationGetCurrentDocInputSchema>;
+
+export const applicationGetDocReportInputSchema = applicationGetCurrentDocInputSchema.extend({
+  docDate: z.coerce.date().default(() => {
+    const now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), 1);
+  }),
+});
+
+export type TApplicationGetDocReportInput = z.infer<typeof applicationGetDocReportInputSchema>;

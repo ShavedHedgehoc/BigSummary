@@ -1,8 +1,8 @@
 import { useIsMobile } from '@/shared/lib';
-import { useEffect, useCallback, useMemo } from 'react';
-import { useWeightingListSearchParams, useWeightingListUiParams } from '@/entities/weighting';
+import { useEffect, useMemo } from 'react';
+import { useTraceWeightingUiParams, useWeightingListSearchParams } from '@/entities/weighting';
 import { weightingListColumns } from '../ui/columns';
-import { TApplicationTraceWeightingListPaginatedRowItem } from '@repo/schemas';
+import { TApplicationTraceWeightingListRowItem } from '@repo/schemas';
 import { useExcludedProductsStore } from '@/features/view-excluded-products';
 import { useShallow } from 'zustand/react/shallow';
 
@@ -18,7 +18,12 @@ export function useWeightingList() {
     setParams,
   } = useWeightingListSearchParams();
 
-  const { params: uiParams, setParams: setUiParams } = useWeightingListUiParams();
+  const {
+    params: uiParams,
+    setParams: setUiParams,
+    clearSelectedWeightingItem,
+    hasSelectedItem,
+  } = useTraceWeightingUiParams();
 
   const { items, syncFromIds, addExcludedProduct } = useExcludedProductsStore(
     useShallow((state) => ({
@@ -37,44 +42,53 @@ export function useWeightingList() {
     return base.filter((col) => (isMobile ? !col.meta?.hideOnMobile : !col.meta?.hideOnDesktop));
   }, [isMobile]);
 
-  const hasSelectedRow = uiParams.selectedBatchId !== '' && uiParams.selectedProductId !== '';
+  // const hasSelectedRow = uiParams.selectedBatchId !== '' && uiParams.selectedProductId !== '';
   const targetBatchId = uiParams.selectedBatchId ? Number(uiParams.selectedBatchId) : null;
   const targetProductId = uiParams.selectedProductId ? uiParams.selectedProductId : null;
 
-  const selectedRow = useMemo((): TApplicationTraceWeightingListPaginatedRowItem | undefined => {
+  const selectedRow = useMemo((): TApplicationTraceWeightingListRowItem | undefined => {
     if (!weightingData?.rows || !targetProductId || !targetBatchId) {
       return undefined;
     }
     for (const row of weightingData.rows) {
-      if (
-        'weightings' in row &&
-        row.batchId === targetBatchId &&
-        row.productId === targetProductId
-      ) {
+      if (row.batchId === targetBatchId && row.productId === targetProductId) {
         return row;
       }
     }
     return undefined;
   }, [weightingData, targetProductId, targetBatchId]);
 
-  const clearSelected = useCallback(() => {
-    setUiParams({ selectedProductId: null, selectedBatchId: null });
-  }, [setUiParams]);
+  // const clearSelected = useCallback(() => {
+  //   setUiParams({ selectedProductId: null, selectedBatchId: null });
+  // }, [setUiParams]);
+  // const clearSelected = useCallback(() => {
+  //   clearSelectedWeightingItem();
+  // }, [setUiParams]);
 
   const isHasExcluded = items.length > 0;
 
-  const handleHideProduct = useCallback(
-    (cleanId: string, name?: string | null) => {
-      clearSelected();
-      addExcludedProduct({ productId: cleanId, productName: name ?? cleanId });
-      setParams((prev) => {
-        const current = prev.excludeProductIds ?? [];
-        if (current.includes(cleanId)) return prev;
-        return { excludeProductIds: [...current, cleanId] };
-      });
-    },
-    [clearSelected, setParams, addExcludedProduct],
-  );
+  // const handleHideProduct = useCallback(
+  //   (cleanId: string, name?: string | null) => {
+  //     clearSelected();
+  //     addExcludedProduct({ productId: cleanId, productName: name ?? cleanId });
+  //     setParams((prev) => {
+  //       const current = prev.excludeProductIds ?? [];
+  //       if (current.includes(cleanId)) return prev;
+  //       return { excludeProductIds: [...current, cleanId] };
+  //     });
+  //   },
+  //   [clearSelected, setParams, addExcludedProduct],
+  // );
+
+  const handleHideProduct = (cleanId: string, name?: string | null) => {
+    clearSelectedWeightingItem();
+    addExcludedProduct({ productId: cleanId, productName: name ?? cleanId });
+    setParams((prev) => {
+      const current = prev.excludeProductIds ?? [];
+      if (current.includes(cleanId)) return prev;
+      return { excludeProductIds: [...current, cleanId] };
+    });
+  };
 
   return {
     params,
@@ -86,9 +100,9 @@ export function useWeightingList() {
     isLoading,
     isFetching,
     columns,
-    hasSelectedRow,
+    hasSelectedRow: hasSelectedItem,
     selectedRow,
-    clearSelected,
+    clearSelected: clearSelectedWeightingItem,
     isMobile,
     handleHideProduct,
     isHasExcluded,

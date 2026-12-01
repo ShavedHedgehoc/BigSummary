@@ -4,7 +4,7 @@ import { TApplicationConveyorItem, TApplicationUpdateConveyorInput } from '@repo
 import { useEffect } from 'react';
 import { useUpdateConveyor } from './use-update-conveyor';
 import { editConveyorFormSchema, EditConveyorFormValues } from '../lib/schema';
-import { useConveyorListUiParams } from '@/entities/conveyor';
+import { useConveyorUiParams } from '@/entities/conveyor';
 
 interface IUseEditConveyorFormProps {
   row?: TApplicationConveyorItem;
@@ -12,7 +12,7 @@ interface IUseEditConveyorFormProps {
 
 export const useEditConveyorForm = ({ row }: IUseEditConveyorFormProps = {}) => {
   const { updateConveyorAsync } = useUpdateConveyor();
-  const { setParams: setUiParams } = useConveyorListUiParams();
+  const { clearSelectedConveyor } = useConveyorUiParams();
   const form = useForm<EditConveyorFormValues>({
     resolver: zodResolver(editConveyorFormSchema),
     defaultValues: {
@@ -52,7 +52,7 @@ export const useEditConveyorForm = ({ row }: IUseEditConveyorFormProps = {}) => 
     try {
       await updateConveyorAsync(dto);
       reset(data);
-      setUiParams({ selectedConveyorId: null });
+      clearSelectedConveyor();
     } catch (error) {
       console.error('Ошибка сохранения:', error);
     }

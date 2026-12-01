@@ -10,7 +10,6 @@ export function HideCell({
   productId: string | number;
   productName?: string | null;
   disabled?: boolean;
-  //   onHide?: (id: string) => void;
   onHide?: (id: string, name?: string | null) => void;
 }) {
   return (

@@ -2,9 +2,11 @@ import { throttle } from 'nuqs';
 import { ComponentProps } from 'react';
 import { useUserList } from '../model/use-user-list';
 import { UserListFilter } from '@/features/filter-users';
+import { useUserUiParams } from '@/entities/user/index.server';
 
 export default function AdminUserListFilter() {
-  const { params, setParams, roleData, setUiParams } = useUserList();
+  const { clearSelectedUser } = useUserUiParams();
+  const { params, setParams, roleData } = useUserList();
 
   type TFilterProps = ComponentProps<typeof UserListFilter>;
   type TThrottleArgs = Parameters<TFilterProps['onFilterChangeThrottle']>[0];
@@ -15,12 +17,12 @@ export default function AdminUserListFilter() {
       { ...newFilters, page: 1 },
       { shallow: false, throttleMs: 500, limitUrlUpdates: throttle(500) },
     );
-    setUiParams({ selectedUserId: null }, { shallow: true });
+    clearSelectedUser();
   };
 
   const onFilterChange = (newFilters: TChangeArgs) => {
     setParams({ ...newFilters, page: 1 }, { shallow: false });
-    setUiParams({ selectedUserId: null }, { shallow: true });
+    clearSelectedUser();
   };
 
   const resetParams = () => {
@@ -41,7 +43,7 @@ export default function AdminUserListFilter() {
   const handleReset = () => resetParams();
   const handleResetAll = () => {
     resetParams();
-    setUiParams({ selectedUserId: null }, { shallow: true });
+    clearSelectedUser();
   };
 
   return (

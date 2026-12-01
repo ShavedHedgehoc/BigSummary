@@ -7,6 +7,7 @@ declare module '@tanstack/react-table' {
     hideBelowFullHD?: boolean;
     hideBelowXL?: boolean;
     showBelowXL?: boolean;
+    hideBelowMD?: boolean;
     grow?: boolean;
   }
 }

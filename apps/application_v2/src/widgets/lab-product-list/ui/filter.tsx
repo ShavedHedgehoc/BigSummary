@@ -1,11 +1,12 @@
 import { throttle } from 'nuqs';
 import { ComponentProps } from 'react';
-import { useLabProductList } from '../model/use-lab-product-list';
+
 import { ProductListFilter } from '@/features/filter-product-list';
 import { useRecordListSearchParams } from '@/entities/record/lib/use-search-params';
+import { useRecordUiParams } from '@/entities/record';
 
 export default function LabProductListFilter() {
-  const { setUiParams } = useLabProductList();
+  const { clearSelectedRecord } = useRecordUiParams();
   const { plantData, stateData, params, setParams } = useRecordListSearchParams('lab');
 
   type TFilterProps = ComponentProps<typeof ProductListFilter>;
@@ -15,14 +16,15 @@ export default function LabProductListFilter() {
   const onFilterChangeThrottle = (newFilters: TThrottleArgs) => {
     setParams(
       { ...newFilters },
-      { shallow: false, throttleMs: 500, limitUrlUpdates: throttle(500) },
+      { shallow: true, throttleMs: 500, limitUrlUpdates: throttle(500) },
     );
-    setUiParams({ selectedRecordId: null }, { shallow: true });
+
+    clearSelectedRecord();
   };
 
   const onFilterChange = (newFilters: TChangeArgs) => {
-    setParams({ ...newFilters }, { shallow: false });
-    setUiParams({ selectedRecordId: null }, { shallow: true });
+    setParams({ ...newFilters }, { shallow: true });
+    clearSelectedRecord();
   };
 
   const handleResetAll = () => {
@@ -40,7 +42,7 @@ export default function LabProductListFilter() {
       },
     );
 
-    setUiParams({ selectedRecordId: null }, { shallow: true });
+    clearSelectedRecord();
   };
 
   return (

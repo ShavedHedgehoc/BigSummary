@@ -1,11 +1,10 @@
 import { BoilListFilter } from '@/features/filter-boil-list';
-import { useLabBoilList } from '../model/use-lab-boil-list';
 import { throttle } from 'nuqs';
 import { ComponentProps } from 'react';
-import { useBoilListSearchParams } from '@/entities/boil';
+import { useBoilListSearchParams, useBoilUiParams } from '@/entities/boil';
 
 export default function LabBoilListFilter() {
-  const { setUiParams } = useLabBoilList();
+  const { clearSelectedBoil } = useBoilUiParams();
   const { params, setParams, stateData, plantData } = useBoilListSearchParams('lab');
 
   type TFilterProps = ComponentProps<typeof BoilListFilter>;
@@ -17,12 +16,12 @@ export default function LabBoilListFilter() {
       { ...newFilters, page: 1 },
       { shallow: false, throttleMs: 500, limitUrlUpdates: throttle(500) },
     );
-    setUiParams({ selectedBoilId: null }, { shallow: true });
+    clearSelectedBoil();
   };
 
   const onFilterChange = (newFilters: TChangeArgs) => {
     setParams({ ...newFilters, page: 1 }, { shallow: false });
-    setUiParams({ selectedBoilId: null }, { shallow: true });
+    clearSelectedBoil();
   };
 
   const resetParams = () => {
@@ -34,7 +33,6 @@ export default function LabBoilListFilter() {
         states: [],
         plants: [],
         page: 1,
-        // isOnlyEmptyMarking: null,
       },
       {
         shallow: true,
@@ -45,7 +43,7 @@ export default function LabBoilListFilter() {
   const handleReset = () => resetParams();
   const handleResetAll = () => {
     resetParams();
-    setUiParams({ selectedBoilId: null }, { shallow: true });
+    clearSelectedBoil();
   };
 
   return (
@@ -61,8 +59,6 @@ export default function LabBoilListFilter() {
       onFilterChange={onFilterChange}
       handleReset={handleReset}
       handleResetAll={handleResetAll}
-      // filterEmptyMarking={true}
-      // isOnlyEmptyMarking={params.isOnlyEmptyMarking}
     />
   );
 }

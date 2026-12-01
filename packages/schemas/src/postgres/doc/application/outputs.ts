@@ -109,5 +109,23 @@ export type TApplicationParsedSemiproductItem = z.infer<
 export type TApplicationDocStatsResponse = z.infer<typeof applicationDocStatsResponseSchema>;
 export type TApplicationDocDetailHeader = z.infer<typeof applicationDocDetailHeaderSchema>;
 export type TApplicationDocDetailRowItem = z.infer<typeof applicationDocDetailRowSchema>;
+
 export type TApplicationDocDetailResponse = z.infer<typeof applicationDocDetailOutputSchema>;
 export type TApplicationUpdateDocRowResponse = z.infer<typeof applicationUpdateDocRowOutputSchema>;
+
+export const applicationDocReportRowSchema = applicationDocDetailRowSchema.extend({
+  lastBaseCheckTime: z.coerce.date().nullable(),
+  lastPlugPassTime: z.coerce.date().nullable(),
+  lastProductCheckTime: z.coerce.date().nullable(),
+  lastProductPassTime: z.coerce.date().nullable(),
+  firstProductInProgressTime: z.coerce.date().nullable(),
+  lastProductFinishedTime: z.coerce.date().nullable(),
+});
+
+export type TApplicationDocReportRowItem = z.infer<typeof applicationDocReportRowSchema>;
+
+export const applicationDocReportOutputSchema = z.object({
+  rows: z.array(applicationDocReportRowSchema).nullable(),
+});
+
+export type TApplicationDocReportResponse = z.infer<typeof applicationDocReportOutputSchema>;

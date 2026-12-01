@@ -239,7 +239,7 @@ export class DocDetailService {
     const result = await this.getDocDetailDataWithFilter(doc, newDto);
     return result;
   }
-
+  //
   async getTimeReport(dto: TimeReportDto) {
     const doc = await this.docsService.getDocByPlantAndDate(
       dto.filter.date,
@@ -257,7 +257,7 @@ export class DocDetailService {
     );
     return recordsResult;
   }
-
+  //
   async timeResult(item: Record) {
     const histories =
       await this.historiesService.getAllHistoriesByRecIdAndBoilId(

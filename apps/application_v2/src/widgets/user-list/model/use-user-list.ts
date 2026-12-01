@@ -2,40 +2,43 @@ import { useIsMobile } from '@/shared/lib';
 import { useMemo } from 'react';
 import { userListColumns } from '../ui/columns';
 import { ITablePaginationProps } from '@/shared/ui';
-import { UserListParams, useUserListSearchParams } from '@/entities/user/index.server';
-import { useUserListUiParams } from '@/entities/user/index.client';
+import {
+  UserListParams,
+  useUserListSearchParams,
+  useUserUiParams,
+} from '@/entities/user/index.server';
 
 export function useUserList() {
   const isMobile = useIsMobile();
 
   const { userListData, isLoading, roleData, params, setParams } = useUserListSearchParams();
-  const { params: uiParams, setParams: setUiParams } = useUserListUiParams();
+  const {
+    params: uiParams,
+    setParams: setUiParams,
+    clearSelectedUser,
+    hasSelectedUser: hasSelectedRow,
+    closeResetPasswordDialog,
+    resetPasswordUserId,
+  } = useUserUiParams();
 
   const columns = useMemo(() => {
     const base = [...userListColumns];
     return base.filter((col) => (isMobile ? !col.meta?.hideOnMobile : !col.meta?.hideOnDesktop));
   }, [isMobile]);
 
-  const hasSelectedRow = uiParams.selectedUserId !== '';
   const targetId = uiParams.selectedUserId ? Number(uiParams.selectedUserId) : null;
   const selectedRow =
     userListData?.rows && targetId
       ? userListData.rows.find((row) => row.id === targetId)
       : undefined;
 
-  const clearSelected = () => setUiParams({ selectedUserId: null });
-
   const paginationProps: ITablePaginationProps<UserListParams> = {
     total: userListData?.total ?? 0,
     totalPages: userListData?.totalPages ?? 0,
     params: params,
     setParams: setParams,
-    onClearSelection: clearSelected,
+    onClearSelection: clearSelectedUser,
   };
-
-  const resetId = uiParams.resetPasswordUserId;
-
-  const onCloseResetDialog = () => setUiParams({ resetPasswordUserId: null }, { shallow: true });
 
   return {
     params,
@@ -48,10 +51,10 @@ export function useUserList() {
     columns,
     hasSelectedRow,
     selectedRow,
-    clearSelected,
+    clearSelected: clearSelectedUser,
     isMobile,
     paginationProps,
-    resetId,
-    onCloseResetDialog,
+    resetId: resetPasswordUserId,
+    onCloseResetDialog: closeResetPasswordDialog,
   };
 }

@@ -1,216 +1,120 @@
 import { TApplicationTraceWeightingListRowItem } from '@repo/schemas';
 import { ColumnDef } from '@tanstack/react-table';
 import { format } from 'date-fns';
-import { cn } from '@/shared/lib';
 import { getRowConfig } from '../model/weighting-list-row-config';
-import { createFullHdColumn, EmptyDash, FullHdColumnOptions, renderHeader } from '@/shared/ui';
+import { createFullHdColumn, createMdColumn, createMobileColumn } from '@/shared/ui';
+import { WeightingProductInfo } from './weighitng-product-info';
+import { WeightingBatchInfo } from './weighting-batch-info';
+import { WeightingPlanFactInfoCell } from './weighting-plan-fact-info-cell';
 
-const BatchInfoStack = ({
-  item,
-  sizeClass,
-  maxWidthClass,
-}: {
-  item: TApplicationTraceWeightingListRowItem;
-  sizeClass: string;
-  maxWidthClass: string;
-}) => {
-  const styles = getRowConfig(item);
-  const dateObj = item.batchDate ? new Date(item.batchDate) : null;
+type WeightingListColumn = ColumnDef<TApplicationTraceWeightingListRowItem>;
+const getRowTextClass = (item: TApplicationTraceWeightingListRowItem) => getRowConfig(item).text;
 
-  return (
-    <div className={cn('flex flex-col gap-0.5 py-1 text-left', sizeClass)}>
-      <div className={cn('font-mono flex items-center min-h-4', styles.mutedText)}>
-        {dateObj ? format(dateObj, 'dd-MM-yyyy') : <EmptyDash />}
-      </div>
-      <div
-        className={cn(
-          'font-medium flex items-center min-h-4 min-w-0',
-          maxWidthClass,
-          styles.mutedText,
-        )}
-      >
-        <span className="leading-none truncate block">{item.plantName}</span>
-      </div>
-      <div className={cn('font-mono flex items-center min-h-4', styles.text)}>
-        {item.batchName || <EmptyDash />}
-      </div>
-    </div>
-  );
-};
-
-const ProductInfoStack = ({
-  item,
-  sizeClass,
-  maxWidthClass,
-  showPlanFactBadge = false,
-}: {
-  item: TApplicationTraceWeightingListRowItem;
-  sizeClass: string;
-  maxWidthClass: string;
-  showPlanFactBadge?: boolean;
-}) => {
-  const styles = getRowConfig(item);
-
-  return (
-    <div className={cn('flex flex-col gap-0.5 py-1 text-left', sizeClass)}>
-      <div className={cn('font-mono flex items-center min-h-4', styles.mutedText)}>
-        {item.productId || <EmptyDash />}
-      </div>
-      <div
-        className={cn('font-medium flex items-center min-h-4 min-w-0', maxWidthClass, styles.text)}
-      >
-        {item.productName ? (
-          <span className="leading-none truncate block">{item.productName}</span>
-        ) : (
-          <EmptyDash />
-        )}
-      </div>
-      {showPlanFactBadge && (
-        <span className={cn('px-1 py-1 rounded w-fit', styles.badge)}>
-          План-Факт: {item.planQuantity ?? '-'}
-          {' / '}
-          {item.factQuantity ?? '-'}
-        </span>
-      )}
-    </div>
-  );
-};
-
-type TRow = TApplicationTraceWeightingListRowItem;
-
-const createReportColumn = (options: Omit<FullHdColumnOptions<TRow>, 'getTextClassName'>) =>
-  createFullHdColumn<TRow>({
-    ...options,
-    getTextClassName: (item) => getRowConfig(item).text,
-  });
-
-export const baseWeightingListColumns: ColumnDef<TApplicationTraceWeightingListRowItem>[] = [
-  /* Мобильные колонки, показываются либо они, либо форма */
-
-  {
-    id: 'mobile-batch-info',
-    meta: { grow: false, hideOnDesktop: true },
-    header: () => <div className="text-left">Варка</div>,
-    cell: ({ row }) => (
-      <BatchInfoStack item={row.original} sizeClass="text-[11px]" maxWidthClass="max-w-60" />
+const mobileColumns: WeightingListColumn[] = [
+  createMobileColumn({
+    key: 'mobile-batch-info',
+    title: 'Варка',
+    renderValue: (item) => (
+      <WeightingBatchInfo item={item} sizeClass="text-[11px]" maxWidthClass="max-w-15" />
     ),
-  },
-  {
-    id: 'mobile-product-info',
-    meta: { grow: true, hideOnDesktop: true },
-    header: () => <div className="text-left">Номенклатура</div>,
-    cell: ({ row }) => (
-      <ProductInfoStack
-        item={row.original}
+  }),
+  createMobileColumn({
+    key: 'mobile-product-info',
+    title: 'Номенклатура',
+    renderValue: (item) => (
+      <WeightingProductInfo
+        item={item}
         sizeClass="text-[11px]"
-        maxWidthClass="max-w-40"
+        maxWidthClass="max-w-30"
         showPlanFactBadge
       />
     ),
-  },
+  }),
+];
 
-  /* 
-    Колонки для экранов меньше FullHD.     
-     header всегда text-xs text-muted-foreground
-     cell text-[11px]
-    */
-
-  {
-    id: 'md-batch-info',
-    meta: { grow: false, hideOnMobile: true, showBelowXL: true },
-    header: renderHeader('Варка'),
-    cell: ({ row }) => (
-      <BatchInfoStack item={row.original} sizeClass="text-xs" maxWidthClass="max-w-25" />
+const mdColumns: WeightingListColumn[] = [
+  createMdColumn({
+    key: 'md-batch-info',
+    title: 'Варка',
+    renderValue: (item) => (
+      <WeightingBatchInfo item={item} sizeClass="text-xs" maxWidthClass="max-w-25" />
     ),
-  },
-  {
-    id: 'md-product-info',
-    meta: { grow: true, hideOnMobile: true, showBelowXL: true },
-    header: renderHeader('Номенклатура'),
-    cell: ({ row }) => (
-      <ProductInfoStack item={row.original} sizeClass="text-xs" maxWidthClass="max-w-40" />
+  }),
+  createMdColumn({
+    key: 'md-product-info',
+    title: 'Номенклатура',
+    grow: true,
+    renderValue: (item) => (
+      <WeightingProductInfo item={item} sizeClass="text-xs" maxWidthClass="max-w-40" />
     ),
-  },
+  }),
+  createMdColumn({
+    key: 'md-plan-fact-info',
+    title: 'План/Факт',
+    align: 'right',
+    renderValue: (item) => <WeightingPlanFactInfoCell item={item} />,
+  }),
+];
 
-  {
-    id: 'md-plan-fact-info',
-    meta: { grow: false, hideOnMobile: true, showBelowXL: true },
-    header: renderHeader('План/Факт', 'right'),
-    cell: ({ row }) => {
-      const styles = getRowConfig(row.original);
-      return (
-        <div
-          className={cn(
-            'flex flex-col gap-0.5 py-1 text-right text-xs font-mono',
-            styles.mutedText,
-          )}
-        >
-          <div className="flex items-center justify-end min-h-4">
-            {row.original.planQuantity ?? '-'}
-          </div>
-          <div className={cn('flex items-center justify-end min-h-4', styles.text)}>
-            {row.original.factQuantity ?? '-'}
-          </div>
-        </div>
-      );
-    },
-  },
-
-  /* Колонки для FullHD и больше. Показываются всегда вместе с формой 
-  header всегда text-xs text-muted-foreground
-  */
-
-  createReportColumn({
+const fullHdColumns: WeightingListColumn[] = [
+  createFullHdColumn({
     key: 'date',
     title: 'Дата',
     cellClassName: 'tabular-nums font-mono',
+    getTextClassName: getRowTextClass,
     renderValue: (item) => (item.batchDate ? format(new Date(item.batchDate), 'dd-MM-yyyy') : null),
   }),
-  createReportColumn({
+  createFullHdColumn({
     key: 'plant',
     title: 'Площадка',
-    hideBelowFullHD: false,
+    getTextClassName: getRowTextClass,
     cellClassName: 'font-medium',
     renderValue: (item) => item.plantName,
   }),
-  createReportColumn({
+  createFullHdColumn({
     key: 'batch',
     title: 'Партия',
     hideBelowFullHD: false,
+    getTextClassName: getRowTextClass,
     cellClassName: 'tabular-nums font-medium',
     renderValue: (item) => item.batchName,
   }),
-  createReportColumn({
+  createFullHdColumn({
     key: 'product-code',
     title: 'Код 1С',
     cellClassName: 'tabular-nums font-medium',
+    getTextClassName: getRowTextClass,
     renderValue: (item) => item.productId,
   }),
-  createReportColumn({
+  createFullHdColumn({
     key: 'product-name',
     title: 'Наименование',
     hideBelowFullHD: false,
     grow: true,
-    cellClassName: 'font-medium min-w-0 max-w-80',
-    renderValue: (item) =>
-      item.productName ? (
-        <span className="leading-none truncate block">{item.productName}</span>
-      ) : null,
+    cellClassName: 'font-medium min-w-0 max-w-80 truncate leading-none',
+    getTextClassName: getRowTextClass,
+    renderValue: (item) => item.productName,
   }),
-
-  createReportColumn({
+  createFullHdColumn({
     key: 'planQuantity',
     align: 'right',
     title: 'План',
     cellClassName: 'tabular-nums font-mono',
-    renderValue: (item) => item.planQuantity ?? '-',
+    getTextClassName: getRowTextClass,
+    renderValue: (item) => item.planQuantity,
   }),
-
-  createReportColumn({
+  createFullHdColumn({
     key: 'factQuantity',
     align: 'right',
     title: 'Факт',
     cellClassName: 'tabular-nums font-mono',
-    renderValue: (item) => item.factQuantity ?? '-',
+    getTextClassName: getRowTextClass,
+    renderValue: (item) => item.factQuantity,
   }),
+];
+
+export const baseWeightingListColumns: WeightingListColumn[] = [
+  ...mobileColumns,
+  ...mdColumns,
+  ...fullHdColumns,
 ];

@@ -1,9 +1,9 @@
 import { cn } from '@/shared/lib';
-import { TApplicationTraceWeightingListPaginatedRowItem } from '@repo/schemas';
+import { TApplicationTraceWeightingListRowItem } from '@repo/schemas';
 import { format } from 'date-fns';
 
 interface IFormSubheaderProps {
-  row?: TApplicationTraceWeightingListPaginatedRowItem;
+  row?: TApplicationTraceWeightingListRowItem;
   className?: string;
 }
 

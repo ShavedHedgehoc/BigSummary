@@ -2,9 +2,11 @@ import { throttle } from 'nuqs';
 import { ComponentProps } from 'react';
 import { useEmployeeList } from '../model/use-employee-list';
 import { EmployeeListFilter } from '@/features/filter-employees';
+import { useEmployeeUiParams } from '@/entities/employee';
 
 export default function CommonEmployeeListFilter() {
-  const { params, setParams, occupationData, setUiParams } = useEmployeeList();
+  const { clearSelectedEmployee } = useEmployeeUiParams();
+  const { params, setParams, occupationData } = useEmployeeList();
 
   type TFilterProps = ComponentProps<typeof EmployeeListFilter>;
   type TThrottleArgs = Parameters<TFilterProps['onFilterChangeThrottle']>[0];
@@ -15,12 +17,12 @@ export default function CommonEmployeeListFilter() {
       { ...newFilters, page: 1 },
       { shallow: false, throttleMs: 500, limitUrlUpdates: throttle(500) },
     );
-    setUiParams({ selectedEmployeeId: null }, { shallow: true });
+    clearSelectedEmployee();
   };
 
   const onFilterChange = (newFilters: TChangeArgs) => {
     setParams({ ...newFilters, page: 1 }, { shallow: false });
-    setUiParams({ selectedEmployeeId: null }, { shallow: true });
+    clearSelectedEmployee();
   };
 
   const resetParams = () => {
@@ -39,7 +41,7 @@ export default function CommonEmployeeListFilter() {
   const handleReset = () => resetParams();
   const handleResetAll = () => {
     resetParams();
-    setUiParams({ selectedEmployeeId: null }, { shallow: true });
+    clearSelectedEmployee();
   };
 
   return (

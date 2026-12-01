@@ -4,6 +4,7 @@ import {
 } from '@/features/view-excluded-products';
 import { TSidePanelContext } from '../ui/side-panel';
 import { EmployeeForm } from '@/features/process-employee';
+import { ProductivityDetailTable } from '@/features/view-productivity-detail';
 
 interface IViewModeConfig {
   getTitle: () => string | null;
@@ -26,6 +27,13 @@ export const VIEW_PANEL_CONFIG: Partial<Record<TSidePanelContext['mode'], IViewM
     hasSubheader: false,
     isHasPadding: true,
     renderContent: () => <EmployeeForm mode={'create'} />,
+    renderButton: () => null,
+  },
+  productivity: {
+    getTitle: () => null,
+    hasSubheader: false,
+    isHasPadding: true,
+    renderContent: () => <ProductivityDetailTable />,
     renderButton: () => null,
   },
 };

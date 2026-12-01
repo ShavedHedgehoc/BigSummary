@@ -10,7 +10,7 @@ export const baseInventoryColumns: ColumnDef<TApplicationTraceInventoryItem>[] =
   {
     accessorKey: 'mobile-state',
     meta: { grow: false, hideOnDesktop: true },
-    header: () => <div className="text-center">?</div>,
+    header: () => <div className="text-center text-xs text-muted-foreground">?</div>,
     cell: ({ row }) => {
       return (
         <div className="text-center ">
@@ -22,7 +22,7 @@ export const baseInventoryColumns: ColumnDef<TApplicationTraceInventoryItem>[] =
   {
     accessorKey: 'mobile-date',
     meta: { grow: false, hideOnDesktop: true },
-    header: () => <div className="text-left">Дата</div>,
+    header: () => <div className="text-left text-xs text-muted-foreground">Дата</div>,
     cell: ({ row }) => {
       const dateObj = row.original.date ? new Date(row.original.date) : null;
       if (!dateObj) return <div className="text-left">-</div>;
@@ -36,7 +36,7 @@ export const baseInventoryColumns: ColumnDef<TApplicationTraceInventoryItem>[] =
   {
     accessorKey: 'mobile-plant',
     meta: { grow: true, hideOnDesktop: true },
-    header: () => <div className="text-center">П</div>,
+    header: () => <div className="text-center text-xs text-muted-foreground">П</div>,
     cell: ({ row }) => {
       const plantName = row.original.plant || '';
       const firstLetter = plantName.charAt(0).toUpperCase();

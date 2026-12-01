@@ -5,7 +5,7 @@ import {
   parseAsArrayOf,
   parseAsInteger,
   parseAsIsoDate,
-  createSearchParamsCache,
+  // createSearchParamsCache,
   parseAsString,
 } from 'nuqs/server';
 
@@ -22,6 +22,5 @@ export const docRecordParamsSchema = {
 } satisfies Record<keyof Omit<TApplicationGetDocDetailInput, 'docId'>, unknown>;
 
 export type DocListParams = inferParserType<typeof docListParamsSchema>;
-export const docListParamsCache = createSearchParamsCache(docListParamsSchema);
-
-export const docRecordListParamsCache = createSearchParamsCache(docRecordParamsSchema);
+// export const docListParamsCache = createSearchParamsCache(docListParamsSchema);
+// export const docRecordListParamsCache = createSearchParamsCache(docRecordParamsSchema);

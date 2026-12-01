@@ -14,6 +14,7 @@ import {
   SheetTitle,
   SheetTrigger,
   FilterMultiSelector,
+  FilterDatePicker,
 } from '@/shared/ui';
 import { TApplicationHistoryTypeListResponse, TApplicationPlantListResponse } from '@repo/schemas';
 import { Search, SlidersHorizontal, Trash } from 'lucide-react';
@@ -24,11 +25,15 @@ interface TProductListFilterProps {
   stateData: TApplicationHistoryTypeListResponse;
   productCode: string | null;
   boil: string | null;
+  docDate?: Date | undefined;
   marking: string | null;
   conveyor: string | null;
   selectedPlants?: string[] | undefined;
   selectedStates: string[] | undefined;
   showPlants?: boolean;
+  showDocDate?: boolean;
+  showStatesAndConveyorFields?: boolean;
+  onDateChange?: (val: Date | undefined) => void;
   onFilterChangeThrottle: (newFilters: {
     productCode?: string | null;
     boil?: string | null;
@@ -46,10 +51,14 @@ export function ProductListFilter({
   productCode,
   boil,
   marking,
+  docDate = undefined,
   conveyor,
   selectedPlants,
   showPlants = true,
+  showStatesAndConveyorFields = true,
+  showDocDate = false,
   selectedStates,
+  onDateChange,
   onFilterChange,
   onFilterChangeThrottle,
   handleReset,
@@ -59,6 +68,7 @@ export function ProductListFilter({
 
   const [open, setOpen] = useState(false);
 
+  const docDateId = useId();
   const codeId = useId();
   const markingId = useId();
   const boilId = useId();
@@ -100,10 +110,12 @@ export function ProductListFilter({
   }, [stateData]);
 
   const activeFieldsCount = useMemo(() => {
-    let count = 5;
+    let count = 3;
     if (showPlants) count += 1;
+    if (showDocDate) count += 1;
+    if (showStatesAndConveyorFields) count += 2;
     return count;
-  }, [showPlants]);
+  }, [showPlants, showDocDate, showStatesAndConveyorFields]);
 
   const isDirty = Boolean(
     productCode !== '' ||
@@ -115,6 +127,14 @@ export function ProductListFilter({
 
   const filterFields = (
     <>
+      {showDocDate && (
+        <FilterDatePicker
+          id={docDateId}
+          className="w-full"
+          value={docDate}
+          onChange={(val) => onDateChange?.(val)}
+        />
+      )}
       <FilterInput
         id={codeId}
         className="w-full"
@@ -139,22 +159,26 @@ export function ProductListFilter({
         onChange={(value) => onFilterChangeThrottle({ boil: value })}
       />
 
-      <FilterInput
-        id={conveyorId}
-        className="w-full"
-        placeholder="Поиск по конвейеру"
-        value={conveyor ?? ''}
-        onChange={(value) => onFilterChangeThrottle({ conveyor: value })}
-      />
+      {showStatesAndConveyorFields && (
+        <>
+          <FilterInput
+            id={conveyorId}
+            className="w-full"
+            placeholder="Поиск по конвейеру"
+            value={conveyor ?? ''}
+            onChange={(value) => onFilterChangeThrottle({ conveyor: value })}
+          />
 
-      <FilterMultiSelector
-        id={stateSelectorId}
-        className="w-full"
-        placeholder="Статус"
-        items={stateListItems}
-        value={selectedStates ?? []}
-        onChange={(value) => onFilterChange({ states: value })}
-      />
+          <FilterMultiSelector
+            id={stateSelectorId}
+            className="w-full"
+            placeholder="Статус"
+            items={stateListItems}
+            value={selectedStates ?? []}
+            onChange={(value) => onFilterChange({ states: value })}
+          />
+        </>
+      )}
       {showPlants && (
         <FilterSelector
           id={plantSelectorId}

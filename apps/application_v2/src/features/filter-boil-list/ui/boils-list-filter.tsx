@@ -27,7 +27,6 @@ interface TBoilListFilterProps {
   marking: string | null;
   selectedPlants: string[] | undefined;
   selectedStates: string[] | undefined;
-  // added
   filterEmptyMarking?: boolean;
   isOnlyEmptyMarking?: boolean;
   onFilterChangeThrottle: (newFilters: {
@@ -53,8 +52,6 @@ export function BoilListFilter({
   marking,
   selectedPlants,
   selectedStates,
-  // added
-
   filterEmptyMarking = false,
   isOnlyEmptyMarking = false,
   onFilterChange,
@@ -136,7 +133,6 @@ export function BoilListFilter({
     <>
       <FilterInput
         id={'boil'}
-        className="w-full"
         placeholder="Поиск по партии"
         value={boil ?? ''}
         onChange={(value) => onFilterChangeThrottle({ boil: value })}
@@ -144,7 +140,6 @@ export function BoilListFilter({
 
       <FilterInput
         id={'marking'}
-        className="w-full"
         placeholder="Поиск по артикулу"
         value={marking ?? ''}
         disabled={Boolean(isOnlyEmptyMarking)}
@@ -153,7 +148,6 @@ export function BoilListFilter({
 
       <FilterInput
         id={'code'}
-        className="w-full"
         placeholder="Поиск по коду 1С"
         value={baseCode ?? ''}
         onChange={(value) => onFilterChangeThrottle({ baseCode: value })}
@@ -161,7 +155,6 @@ export function BoilListFilter({
 
       <FilterMultiSelector
         id={stateSelectorId}
-        className="w-full"
         placeholder="Статус"
         items={stateListItems}
         value={selectedStates ?? []}
@@ -169,7 +162,6 @@ export function BoilListFilter({
       />
       <FilterSelector
         id={plantSelectorId}
-        className="w-full"
         placeholder="Площадка"
         items={plantListItems}
         value={selectedPlants ?? []}
@@ -178,7 +170,6 @@ export function BoilListFilter({
       {filterEmptyMarking && (
         <FilterSelector
           id={markingSelectorId}
-          className="w-full"
           placeholder="Артикулы"
           items={markingStateListItems}
           value={markingStateValue}
@@ -239,7 +230,7 @@ export function BoilListFilter({
   return (
     <div
       style={{ '--fields-count': activeFieldsCount } as React.CSSProperties}
-      className="grid grid-cols-[repeat(var(--fields-count),1fr)_auto] @max-4xl:grid-cols-2 @max-6xl:grid-cols-3 gap-3 w-full items-end max-w-6xl"
+      className="grid grid-cols-[repeat(var(--fields-count),1fr)_auto] @max-4xl:grid-cols-2 @max-6xl:grid-cols-3 gap-3 w-full items-end max-w-7xl"
     >
       {filterFields}
 

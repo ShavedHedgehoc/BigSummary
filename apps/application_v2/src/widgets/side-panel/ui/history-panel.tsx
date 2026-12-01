@@ -32,17 +32,18 @@ export function HistoryPanel(props: TSidePanelContext) {
   const config = HISTORY_PANEL_CONFIG[props.mode];
 
   const renderSubheader =
-    props.mode === 'can_dash' ? null : props.mode === 'wght_report' ? (
+    props.mode === 'can_dash' || props.mode === 'productivity' ? null : props.mode ===
+      'wght_report' ? (
       <WeightingFormSubheader row={props.row} />
     ) : (
       <FormSubheader row={props.row} />
     );
 
   const renderTable =
-    props.mode === 'can_dash' ? (
+    props.mode === 'productivity' ? null : props.mode === 'can_dash' ? (
       <CanStateTable rows={props.row.states ?? []} onClose={props.onClose} />
     ) : props.mode === 'wght_report' ? (
-      <WeightingDetailTable rows={props.row.weightings ?? []} onClose={props.onClose} />
+      <WeightingDetailTable onClose={props.onClose} />
     ) : (
       <HistoryTable rows={props.row.histories ?? []} onClose={props.onClose} />
     );

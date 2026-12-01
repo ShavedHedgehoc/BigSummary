@@ -1,8 +1,8 @@
 'use client';
 import { useQueryStates } from 'nuqs';
-import { userListParamsSchema } from '../index.server';
 import { trpc } from '@/shared/api';
 import { keepPreviousData } from '@tanstack/react-query';
+import { userListParamsSchema } from '../model';
 
 export function useUserListSearchParams() {
   const { data: roleData } = trpc.application.main.role.getRoleList.useQuery(undefined, {

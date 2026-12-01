@@ -4,6 +4,7 @@ import { applicationTraceCanRouter } from './can';
 import { applicationTraceCanStateRouter } from './can-state';
 import { applicationTraceInventoryRouter } from './inventory';
 import { applicationTracePlantRouter } from './plant';
+import { applicationTraceProductivityRouter } from './productivity';
 import { applicationTraceWeightingRouter } from './weighting';
 
 export const applicationTraceRouter = router({
@@ -13,4 +14,5 @@ export const applicationTraceRouter = router({
   inventory: applicationTraceInventoryRouter,
   plant: applicationTracePlantRouter,
   weighting: applicationTraceWeightingRouter,
+  productivity: applicationTraceProductivityRouter,
 });

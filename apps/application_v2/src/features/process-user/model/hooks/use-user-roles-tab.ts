@@ -3,11 +3,11 @@ import { useUpdateUserRoles } from '../api/use-update-user-roles';
 import React from 'react';
 import { trpc } from '@/shared/api';
 import { useForm } from 'react-hook-form';
-import { useUserListUiParams } from '@/entities/user/index.client';
+import { useUserUiParams } from '@/entities/user/index.server';
 
 export function useUserRoleTab({ row }: { row?: TApplicationUserItem }) {
   const { updateUserRolesAsync, isPending } = useUpdateUserRoles();
-  const { setParams: setUiParams } = useUserListUiParams();
+  const { clearSelectedUser } = useUserUiParams();
 
   const currentRoleIds = React.useMemo(() => {
     return row?.roles ? row.roles.map((ur) => ur.id) : [];
@@ -31,7 +31,7 @@ export function useUserRoleTab({ row }: { row?: TApplicationUserItem }) {
     try {
       await updateUserRolesAsync({ id: row.id, roles: data.roles });
       form.reset(data);
-      setUiParams({ selectedUserId: null });
+      clearSelectedUser();
     } catch (e) {
       console.error('Ошибка сохранения ролей', e);
     }

@@ -4,8 +4,10 @@ import {
   TApplicationConveyorItem,
   TApplicationDocDetailRowItem,
   TApplicationUserItem,
-  TApplicationTraceWeightingListPaginatedRowItem,
+  TApplicationTraceWeightingListRowItem,
   TApplicationEmployeeItem,
+  TApplicationTraceProductivityListRowItem,
+  TApplicationDocReportRowItem,
 } from '@repo/schemas';
 
 type TBoilHistoryType = 'base_continue' | 'base_correct' | 'plug_pass' | 'base_fail' | 'base_check';
@@ -36,7 +38,12 @@ export type THistoryMutationContextProps =
     }
   | {
       mode: 'wght_report';
-      row?: TApplicationTraceWeightingListPaginatedRowItem | undefined;
+      row?: TApplicationTraceWeightingListRowItem | undefined;
+      onChange?: never;
+    }
+  | {
+      mode: 'productivity';
+      row?: TApplicationTraceProductivityListRowItem | undefined;
       onChange?: never;
     }
   | {
@@ -65,9 +72,19 @@ export type THistoryMutationContextProps =
       onChange?: (value: TBoilHistoryType) => void;
     }
   | {
+      mode: 'report_boils';
+      row: TApplicationBoilItem | undefined;
+      onChange?: (value: TBoilHistoryType) => void;
+    }
+  | {
       mode: 'laboratory_products';
       row: TApplicationDocDetailRowItem | undefined;
       onChange?: (value: TProductHistoryType) => void;
+    }
+  | {
+      mode: 'report_products';
+      row: TApplicationDocReportRowItem | undefined;
+      onChange?: never;
     }
   | {
       mode: 'foreman';

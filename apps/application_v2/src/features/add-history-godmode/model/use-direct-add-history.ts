@@ -8,6 +8,7 @@ export function useDirectAddHistory() {
       toast.success('Запись добавлена');
       utils.application.main.doc.getDetail.invalidate();
       utils.application.main.doc.getCurrentDoc.invalidate();
+      utils.application.main.boil.getBoilList.invalidate();
     },
     onError: (err) => {
       toast.error(err.message || 'Произошла ошибка при создании');

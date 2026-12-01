@@ -33,7 +33,7 @@ export default function MakeReportPage({
     views: [{ state: 'normal' }],
   });
 
-  sheet.mergeCells('A1:F1');
+  sheet.mergeCells('A1:G1');
   const docCodeCell = sheet.getCell('A1');
   docCodeCell.value = `Отчет по взвешиваниям`;
   docCodeCell.font = { bold: true, size: 14 };
@@ -91,6 +91,9 @@ export default function MakeReportPage({
 
   addedRows.forEach((newRow) => {
     newRow.eachCell({ includeEmpty: true }, (cell, colNumber) => {
+      if (colNumber === 4) {
+        cell.numFmt = '#,##0.00000';
+      }
       cell.border = {
         top: { style: 'thin' },
         bottom: { style: 'thin' },

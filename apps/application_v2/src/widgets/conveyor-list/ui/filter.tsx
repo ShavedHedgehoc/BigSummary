@@ -1,11 +1,12 @@
 import { throttle } from 'nuqs';
 import { ComponentProps } from 'react';
-
 import { ConveyorListFilter } from '@/features/filter-conveyor-list';
 import { useConveyorList } from '../model/use-conveyor-list';
+import { useConveyorUiParams } from '@/entities/conveyor';
 
 export default function PlannerConveyorListFilter() {
-  const { params, setParams, setUiParams } = useConveyorList();
+  const { params, setParams } = useConveyorList();
+  const { clearSelectedConveyor } = useConveyorUiParams();
 
   type TFilterProps = ComponentProps<typeof ConveyorListFilter>;
   type TThrottleArgs = Parameters<TFilterProps['onFilterChangeThrottle']>[0];
@@ -16,12 +17,12 @@ export default function PlannerConveyorListFilter() {
       { ...newFilters, page: 1 },
       { shallow: false, throttleMs: 500, limitUrlUpdates: throttle(500) },
     );
-    setUiParams({ selectedConveyorId: null }, { shallow: true });
+    clearSelectedConveyor();
   };
 
   const onFilterChange = (newFilters: TChangeArgs) => {
     setParams({ ...newFilters, page: 1 }, { shallow: false });
-    setUiParams({ selectedConveyorId: null }, { shallow: true });
+    clearSelectedConveyor();
   };
 
   const handleResetAll = () => {
@@ -35,7 +36,7 @@ export default function PlannerConveyorListFilter() {
         shallow: true,
       },
     );
-    setUiParams({ selectedConveyorId: null }, { shallow: true });
+    clearSelectedConveyor();
   };
 
   return (

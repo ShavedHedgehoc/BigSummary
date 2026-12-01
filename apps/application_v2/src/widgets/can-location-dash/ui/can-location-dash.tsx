@@ -1,5 +1,5 @@
 import CanLocationDashView from './can-location-dash-view';
 
-export async function CanLocationDash() {
+export function CanLocationDash() {
   return <CanLocationDashView />;
 }

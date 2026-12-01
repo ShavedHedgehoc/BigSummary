@@ -47,3 +47,4 @@ export * from './state-button-selector';
 export * from './tabs';
 export * from './table-selector-field';
 export * from './table-note-cell';
+export * from './filter-report-button';

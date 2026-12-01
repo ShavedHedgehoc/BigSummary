@@ -1,5 +1,5 @@
 import { parseAsString } from 'nuqs/server';
 
-export const employeeListUiSchema = {
+export const employeeUiSchema = {
   selectedEmployeeId: parseAsString.withDefault(''),
 };

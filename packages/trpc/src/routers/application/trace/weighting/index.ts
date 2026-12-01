@@ -1,6 +1,8 @@
 import {
   applicationDeleteTraceWeightingInputSchema,
   applicationDeleteTraceWeightingOutputSchema,
+  applicationTraceWeightingDetailListInputSchema,
+  applicationTraceWeightingDetailListOutputSchema,
   applicationTraceWeightingListInputSchema,
   applicationTraceWeightingListOutputSchema,
 } from '@repo/schemas';
@@ -13,6 +15,12 @@ export const applicationTraceWeightingRouter = router({
     .output(applicationTraceWeightingListOutputSchema.nullable())
     .query(async ({ ctx, input }) => {
       return ctx.applicationTraceWeightingService.getWeightingList(input);
+    }),
+  getWeightingDetailList: publicProcedure
+    .input(applicationTraceWeightingDetailListInputSchema)
+    .output(applicationTraceWeightingDetailListOutputSchema.nullable())
+    .query(async ({ ctx, input }) => {
+      return ctx.applicationTraceWeightingService.getWeightingDetailList(input);
     }),
   deleteWeighting: publicProcedure
     .input(applicationDeleteTraceWeightingInputSchema)

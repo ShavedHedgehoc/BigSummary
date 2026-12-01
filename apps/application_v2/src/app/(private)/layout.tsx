@@ -11,6 +11,7 @@ interface MainLayoutProps {
 export default function MainLayout({ children }: MainLayoutProps) {
   return (
     <SidebarProvider
+      className="h-full min-h-0 max-h-full overflow-hidden"
       style={
         {
           '--sidebar-width': 'calc(var(--spacing) * 72)',
@@ -19,10 +20,12 @@ export default function MainLayout({ children }: MainLayoutProps) {
       }
     >
       <AppSidebar variant="inset" />
-      <SidebarInset>
+      <SidebarInset className="flex flex-col h-full min-h-0 overflow-hidden">
         <AppHeader />
-        <div className="flex flex-1 flex-col">
-          <div className="@container/main flex flex-1 flex-col gap-2">{children}</div>
+        <div className="flex flex-1 flex-col min-h-0 overflow-hidden">
+          <div className="@container/main flex flex-1 flex-col gap-2 min-h-0 overflow-hidden">
+            {children}
+          </div>
         </div>
       </SidebarInset>
     </SidebarProvider>

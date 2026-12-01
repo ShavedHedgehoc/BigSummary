@@ -38,7 +38,7 @@ export function RowDropdown({ id, onSuccess }: IRowDropdownProps) {
     <div className="flex items-center justify-center h-full w-10 pr-4 shrink-0!">
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="ghost" className="h-8 w-8 p-0">
+          <Button variant="ghost" className="h-8 w-8 p-0" disabled={!allowDelete}>
             <span className="sr-only">Open menu</span>
             <MoreHorizontal className="h-4 w-4 text-muted-foreground" />
           </Button>

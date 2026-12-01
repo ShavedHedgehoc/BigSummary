@@ -164,7 +164,7 @@ export class ApplicationEmployeeService implements IApplicationEmployeeService {
       if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
         throw new TRPCError({
           code: 'CONFLICT',
-          message: 'Штрихкод уже используется',
+          message: 'Штрихкод или ФИО уже используется',
         });
       }
       throw error;

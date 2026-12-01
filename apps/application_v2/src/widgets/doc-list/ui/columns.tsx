@@ -2,7 +2,7 @@ import { ColumnDef } from '@tanstack/react-table';
 import { TApplicationDocItem } from '@repo/schemas';
 import { baseDocColumns } from '@/entities/doc';
 import { RowDropdown } from '@/features/doc-list-actions';
-import { useDocListUiParams } from '../model/use-doc-list-ui-params';
+import { useDocListUiParams } from '../model/use-ui-params';
 
 function ActionDropdown({ recordId, isCantDelete }: { recordId: number; isCantDelete: boolean }) {
   const { setParams: setUiParams } = useDocListUiParams();

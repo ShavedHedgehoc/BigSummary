@@ -11,9 +11,15 @@ import TechCanDashFilter from './filter';
 
 export default function CanDashView() {
   const { hasRole } = useRoles();
-  const { data, isLoading, hasSelectedRow, selectedRow, clearSelected, setUiParams } = useCanDash();
+  const { data, isLoading, hasSelectedRow, selectedRow, clearSelected, selectCan } = useCanDash();
   const isCanSelected = hasRole(DB_ROLES.CARDS);
-  const handleSelect = (id: number) => setUiParams({ selectedCanId: String(id) });
+  const handleSelect = (id: number) => {
+    if (id === selectedRow?.id) {
+      clearSelected();
+      return;
+    }
+    selectCan(id);
+  };
 
   const renderScrollContent = () => {
     if (!data?.rows || data.rows.length === 0) return null;
