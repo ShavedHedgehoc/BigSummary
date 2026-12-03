@@ -1,0 +1,41 @@
+{
+  "name": "@repo/mobile",
+  "version": "2.2.1",
+  "main": "index.ts",
+  "dependencies": {
+    "@react-navigation/native": "^7.5.2",
+    "@react-navigation/native-stack": "^7.21.1",
+    "@repo/schemas": "workspace:*",
+    "@repo/trpc": "workspace:*",
+    "@tanstack/react-query": "5.0.0",
+    "@trpc/client": "11.0.0-rc.446",
+    "@trpc/react-query": "11.0.0-rc.446",
+    "expo": "~58.1.0",
+    "expo-secure-store": "^58.0.3",
+    "expo-status-bar": "~58.0.5",
+    "lucide-react-native": "^1.85.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-safe-area-context": "^5.11.1",
+    "react-native-screens": "^4.30.1",
+    "react-native-svg": "^15.16.2",
+    "react-native-web": "^0.21.4",
+    "superjson": "2.2.6",
+    "zod": "4.4.2"
+  },
+  "devDependencies": {
+    "@types/react": "~19.3.0",
+    "eslint-config-expo": "~58.0.4",
+    "typescript": "~6.0.3"
+  },
+  "scripts": {
+    "start": "cross-env NODE_ENV=development --env-file=../../.development.env  expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "cross-env NODE_ENV=development --env-file=../../.development.env  expo start --web",
+    "lint": "eslint \"src/**/*.{ts,tsx}\"",
+    "type-check": "tsc --noEmit"
+  },
+  "private": true
+}

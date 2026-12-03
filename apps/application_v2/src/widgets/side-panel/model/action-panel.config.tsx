@@ -22,7 +22,6 @@ import { UploadTraceBoilForm } from '@/features/upload-boils';
 import { UpdateBasesForm } from '@/features/update-bases';
 import { DeleteEmployeeButton } from '@/features/delete-employee';
 import { EmployeeForm } from '@/features/process-employee';
-import { RecordCard } from '@/entities/record';
 
 interface IActionModeConfig {
   requiresRow: boolean;

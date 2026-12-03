@@ -35,6 +35,7 @@ import { ApplicationBaseService } from '../main/base/application.base.service';
 import { ApplicationOccupationService } from '../main/occupation/application.occupation.service';
 import { ApplicationEmployeeService } from '../main/employee/application.employee.service';
 import { ApplicationTraceProductivityService } from '../trace/productivity/application.productivity.service';
+import { AuthMobileService } from '../auth/auth.mobile.service';
 
 @Injectable()
 export class TrpcService {
@@ -44,6 +45,8 @@ export class TrpcService {
     private readonly healthService: HealthService,
     @Inject(forwardRef(() => AuthService))
     private readonly authService: AuthService,
+    @Inject(forwardRef(() => AuthMobileService))
+    private readonly authMobileService: AuthMobileService,
     @Inject(forwardRef(() => ApplicationTraceInventoryService))
     private readonly applicationTraceInventoryService: ApplicationTraceInventoryService,
     @Inject(forwardRef(() => ApplicationTraceWeightingService))
@@ -109,13 +112,39 @@ export class TrpcService {
     const { req, res } = _opts;
     let user: TRegisteredUser | null = null;
     try {
-      const cookiesObj = req.cookies as Record<string, string> | undefined;
-      let token: string | undefined = cookiesObj?.['accessToken'];
+      // const cookiesObj = req.cookies as Record<string, string> | undefined;
+      // let token: string | undefined = cookiesObj?.['accessToken'];
+      // const cookieHeader = req.headers.cookie;
+      // if (!token && typeof cookieHeader === 'string') {
+      //   const cookies = Object.fromEntries(
+      //     cookieHeader.split('; ').map((c) => {
+      //       const parts = c.split('=');
+      //       return [parts[0], parts.slice(1).join('=')];
+      //     }),
+      //   );
+      //   token = cookies['accessToken'];
+      // }
+      // if (token) {
+      //   const payload: TRegisteredUser = await this.jwtService.verifyAsync(token, {
+      //     secret: 'JWT_ACCESS_SECRET',
+      //   });
+      //   user = payload;
+      // }
+      const authHeader = req.headers.authorization;
+      let token: string | undefined =
+        typeof authHeader === 'string' && authHeader.startsWith('Bearer ')
+          ? authHeader.slice(7).trim()
+          : undefined;
 
-      const cookieHeader = req.headers.cookie;
-      if (!token && typeof cookieHeader === 'string') {
+      // 2. Если Bearer-токена нет, ищем в cookies (для веб-приложений)
+      if (!token) {
+        const cookiesObj = req.cookies as Record<string, string> | undefined;
+        token = cookiesObj?.['accessToken'];
+      }
+
+      if (!token && typeof req.headers.cookie === 'string') {
         const cookies = Object.fromEntries(
-          cookieHeader.split('; ').map((c) => {
+          req.headers.cookie.split('; ').map((c) => {
             const parts = c.split('=');
             return [parts[0], parts.slice(1).join('=')];
           }),
@@ -123,6 +152,7 @@ export class TrpcService {
         token = cookies['accessToken'];
       }
 
+      // 3. Верифицируем токен (независимо от того, откуда он пришёл)
       if (token) {
         const payload: TRegisteredUser = await this.jwtService.verifyAsync(token, {
           secret: 'JWT_ACCESS_SECRET',
@@ -135,6 +165,7 @@ export class TrpcService {
     return {
       healthService: this.healthService,
       authService: this.authService,
+      mobileAuthService: this.authMobileService,
       applicationTraceInventoryService: this.applicationTraceInventoryService,
       applicationTraceWeightingService: this.applicationTraceWeightingService,
       applicationTraceCanStateService: this.applicationTraceCanStateService,

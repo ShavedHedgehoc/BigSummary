@@ -1,7 +1,7 @@
 export * from './employee';
 export * from './conveyor';
 export * from './plant';
-export * from './auth';
+export * from './auth/common';
 export * from './doc';
 export * from './boil';
 export * from './history';
@@ -16,3 +16,4 @@ export * from './semiproduct';
 export * from './base';
 export * from './occupation';
 export * from './employee';
+export * from './auth';

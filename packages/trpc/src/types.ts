@@ -108,6 +108,7 @@ import type {
   TApplicationBoilReportListResponse,
   TApplicationGetDocReportInput,
   TApplicationDocReportResponse,
+  TMobileLoginTrpcResponse,
 } from '@repo/schemas';
 
 export interface IHealthService {
@@ -120,6 +121,14 @@ export interface IAuthService {
   me: (userId: number) => Promise<TLoginResponse['user']>;
   logout: (refreshToken: string) => Promise<{ success: boolean }>;
   refresh: (refreshToken: string) => Promise<TLoginResponse>;
+}
+
+export interface IMobileAuthService {
+  login: (input: TLoginInput) => Promise<TMobileLoginTrpcResponse>;
+  // register: (input: TRegisterInput) => Promise<TLoginResponse>;
+  me: (userId: number) => Promise<TLoginResponse['user']>;
+  // logout: (refreshToken: string) => Promise<{ success: boolean }>;
+  // refresh: (refreshToken: string) => Promise<TLoginResponse>;
 }
 // workstation
 export interface IWorkstationEmployeeService {
@@ -382,6 +391,7 @@ export interface ITrpcContext {
   dashBoilService: IDashBoilService;
   healthService: IHealthService;
   authService: IAuthService;
+  mobileAuthService: IMobileAuthService;
   res: any;
   req: any;
   user: TRegisteredUser | null;

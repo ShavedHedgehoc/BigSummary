@@ -165,47 +165,6 @@ export class AuthService implements IAuthService {
     };
   }
 
-  // async register(input: TRegisterInput): Promise<TLoginResponse> {
-  //   const candidate = await pgPrisma.users.findUnique({ where: { email: input.email } });
-  //   if (candidate) throw new Error('Пользователь с таким email уже существует!');
-
-  //   const hashPassword = await bcrypt.hash(input.password, 5);
-  //   const user = await pgPrisma.users.create({
-  //     data: {
-  //       name: input.name,
-  //       email: input.email,
-  //       password: hashPassword,
-
-  //       user_roles: {
-  //         create: {
-  //           roles: {
-  //             connect: {
-  //               value: 'USER',
-  //             },
-  //           },
-  //         },
-  //       },
-  //       user_settings: {
-  //         create: {},
-  //       },
-  //     },
-  //     include: {
-  //       user_roles: { include: { roles: true } },
-  //       user_settings: { include: { plants: true } },
-  //     },
-  //   });
-
-  //   const tokens = await this.generateTokens(user);
-  //   await pgPrisma.tokens.create({
-  //     data: { userId: user.id, token: tokens.refreshToken },
-  //   });
-
-  //   return {
-  //     user: mapper.toRegisteredUserData(user),
-  //     accessToken: tokens.accessToken,
-  //     refreshToken: tokens.refreshToken,
-  //   };
-  // }
   async register(input: TRegisterInput): Promise<TLoginResponse> {
     const candidate = await pgPrisma.users.findUnique({ where: { email: input.email } });
     if (candidate) throw new Error('Пользователь с таким email уже существует!');

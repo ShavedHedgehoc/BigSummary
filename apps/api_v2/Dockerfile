@@ -27,13 +27,10 @@ RUN pnpm --filter @repo/api_v2 build
 
 RUN pnpm --filter @repo/api_v2 --prod deploy /app/isolated --legacy
 
-
 RUN cp -r apps/api_v2/dist /app/isolated/dist
 
 RUN mkdir -p /app/isolated/node_modules/@repo/db-postgres/src/generated && \
     cp -r packages/db/postgres/src/generated/* /app/isolated/node_modules/@repo/db-postgres/src/generated/
-# RUN mkdir -p /app/isolated/node_modules/@repo/db-postgres/src/generated && \
-#     cp -r packages/db/postgres/src/generated/* /app/isolated/node_modules/@repo/db-postgres/src/generated/
 
 FROM node:20-alpine3.20 AS runtime
 RUN apk add --no-cache openssl

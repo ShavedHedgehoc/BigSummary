@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { applicationUserSettingsOutputSchema } from '../user-settings';
+import { applicationUserSettingsOutputSchema } from '../../user-settings';
 
 export const userSchema = z.object({
   id: z.number(),

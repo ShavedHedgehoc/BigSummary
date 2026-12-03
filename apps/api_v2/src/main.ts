@@ -14,6 +14,17 @@ async function bootstrap() {
   //   credentials: true, // Разрешает принимать куки от клиента
   //   methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
   // });
+  // apps/api_v2/src/main.ts
+  app.enableCors({
+    origin: [
+      'http://localhost:3000',
+      'http://localhost:8081', // порт Expo Web
+    ],
+    credentials: true,
+    methods: ['GET', 'POST', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+  });
+
   await app.listen(PORT, () => console.log(`API started on ${PORT}`));
 }
 bootstrap().catch((err) => {
